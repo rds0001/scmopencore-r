@@ -35,8 +35,12 @@ jobs:
         with:
           r-version: ${{ matrix.r }}
           use-public-rspm: true
-      - name: Install dependencies
-        run: Rscript --vanilla -e 'install.packages(c("digest", "jsonlite", "lpSolve"))'
+      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          packages: deps::.
+          dependencies: '"hard"'
+          install-pandoc: false
+          install-quarto: false
       - name: Build and check source package including examples and tests
         run: |
           R CMD build --no-manual .
