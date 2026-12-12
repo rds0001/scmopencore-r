@@ -1,0 +1,70 @@
+# Product footprints and corporate inventories
+
+Supply dated local measurements and factors to the carbon methods. An activity measures physical emissions once within each reporting view. Product and corporate inventories answer different questions and have separate boundaries. The examples below use synthetic quantities and prices.
+
+## Effective and known dates
+
+Pass `profile`, `as_of` and `known_at` alongside the ordinary arguments. Supply ISO dates, an `id`, a `version`, a `source`, `valid_from` and `known_from`. Optional `valid_to` and `known_to` are exclusive. The profile must be effective and known. Each emission factor and gas characterisation factor has its own source and date bounds. A factor ID can carry a list of dated revisions. Exactly one revision may apply at the two cutoffs. The package returns the factor sources and ruleset version for the calculation. An unavailable factor leaves the corresponding product processes uncovered.
+
+## Product footprint
+
+Set `functional_unit` and `gwp_basis` in the profile. The 100-year GWP horizon is used by this profile. For example, a basis identifier can identify a dated 100-year IPCC assessment table. Put each input factor in the `factors` map, keyed by its ID. Its `value` is kg CO₂e per stated `unit`; its `gwp_basis` must match the profile. For a gas-specific factor, add `gas` to indicate kg of the gas per unit. Supply the corresponding dated `gwp_factors[gas]` with the same basis and a `value` in kg CO₂e per kg of gas. Mass units G/KG/T, energy WH/KWH/MWH/MJ, volume ML/L/M3 and length M/KM can be converted within each dimension. Custom units require an identical unit name.
+
+Map each grouping node to its component nodes in `boundary`. An activity has an ID, a segment node, a phase, an activity quantity, a unit and a factor ID. A module footprint covers all leaf processes beneath its node. A separate component record explicitly linked to its module using `included_in` adds provenance without booking the same physical processes twice. Overlapping records without that link block the combined result. Give distinct leaf IDs to physically distinct process instances. A missing leaf suppresses the complete per-unit result. Gross emissions by phase and the allocated segment amounts remain available for qualified records.
+
+For a process quantity stated as useful output, divide by the physical yield to obtain required input, then multiply by the unit-compatible factor. The optional `allocation` is the share attributable to the studied product. Alternatively supply `allocation_basis` with `method` (physical or economic), a map of nonnegative output measures in a common unit, and the studied `product` key. The method computes the ratio of that product's measure to the total. Before applying an allocation share, establish whether a process can be subdivided and document the choice of physical or economic relationship. [GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 7–9](https://ghgprotocol.org/product-standard)
+
+For a material loop use a `material_cycle` activity with actual material mass, `recycled_fraction`, `recovered_fraction`, and factor IDs `virgin_factor`, `recycled_factor` and `disposal_factor`. The latter two factors cover production of usable recycled material and treatment of unrecovered waste. Supply a unit yield on this record. The recovered fraction measures usable output after recycling losses. The profile's `recycling_method` applies throughout the system. [GHG Protocol Product Standard, chapter 9 and box 9.4](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf#page=78)
+
+| Allocation method | Material acquisition | End of life | Displacement |
+| --- | --- | --- | --- |
+| `recycled_content` | Actual virgin and recycled input quantities × respective factors | Waste output × disposal factor | Zero |
+| `closed_loop` | Entire input × virgin factor | Recovered output × recycling factor + waste output × disposal factor | Recovered output × virgin factor |
+
+Closed-loop allocation requires declared equivalent material quality and function. Gross phase totals exclude displacement. The product total deducts it once. With 10 kg of input, 20% recycled content, 30% recovered output, and factors of 4, 1 and 0.5 kg CO₂e/kg respectively, the recycled-content total is 37.5 kg CO₂e. Closed-loop allocation gives gross emissions of 46.5 kg CO₂e, displacement of 12 kg CO₂e and a net footprint of 34.5 kg CO₂e. Declare the applied method when comparing footprints. [GHG Protocol Product Standard, section 9.3.6](https://ghgprotocol.org/product-standard)
+
+## Corporate scope allocation
+
+Provide the reporting entity's identifier as `entity` and choose `operational_control` or `financial_control` as `consolidation`. Supply the corresponding control field on each relevant activity (`control_entity` or `financial_control_entity`). A legal owner, invoice recipient or payer can differ from the controlling entity or purchasing party. The role fields must describe the actual arrangement. An optional role_versions list specifies complete, sourced snapshots of the role fields with their own effective and knowledge dates. When supplied, the applicable snapshot determines classification. Other consolidation approaches return review. [GHG Protocol Corporate Accounting and Reporting Standard](https://ghgprotocol.org/corporate-standard)
+
+For transport or storage (`kind`), use actual equipment or facility control, energy, flow and purchasing role. Fuel use in a controlled operation belongs to Scope 1. Purchased electricity, heat, steam or cooling used in a controlled operation belongs to Scope 2. External transport from tier 1 to the reporting entity falls in Category 4, as do purchased outbound and interfacility transport services. Transportation upstream of tier 1 embedded in purchased goods falls in Category 1. Upstream acquisition and transport of purchased energy uses Category 3. After sale, externally operated transport bought by the receiving customer falls in Category 9. Use `outbound`, buyer and customer IDs, and `title_transferred=true` to qualify that last case. A payer field alone leaves the activity for review. [Category 4 guidance, table 4.1](https://ghgprotocol.org/sites/default/files/standards_supporting/Chapter4.pdf) [Category 9 guidance](https://ghgprotocol.org/sites/default/files/standards_supporting/Chapter9.pdf)
+
+Other available kinds are `combustion`, `fugitive`, `purchased_energy`, `upstream_energy`, `purchased_goods`, `capital_goods`, `waste_operations`, `business_travel`, `commuting`, `leased_asset`, `processing_sold`, `use_sold`, `end_of_life_sold`, `franchise` and `investment`. Supply the purchasing entity, waste generator, employer, lessee/lessor, seller, franchisor or investor as applicable. Purchased energy must describe the energy actually acquired. Category amounts for investments, franchises and sold products use emissions already attributed to the declared activity. The caller supplies and documents that attribution. [GHG Protocol Scope 3 Calculation Guidance by category](https://ghgprotocol.org/scope-3-calculation-guidance-2)
+
+Each record's `kg_co2e` is its gross amount. Use `includes` for direct child activity IDs whose gross amounts are already embedded in that figure. Each child has a single parent. For example, a purchased product subtotal of 90 kg CO₂e that contains 13 kg CO₂e of inbound carrier emissions contributes 77 kg CO₂e to Category 1 and 13 kg CO₂e to Category 4. Unknown roles or emissions withhold the connected gross account and its children from reported subtotals. The `unknown` and `withheld` fields identify the affected records.
+
+## Fulfilment comparison
+
+State the common `functional_unit`, actual `fulfilled` service quantities by ID, positive integer `horizon` in a common period unit, `currency`, `system_boundary`, `gwp_basis` and minimum accepted data-quality score `quality_min` in the profile. Supply these facts on every plan along with its achieved `quality`, completeness, cost, physical emissions and actual carbon charges already included in cost. If the study specifies `required_processes`, provide disjoint per-plan `components` with `id`, `covers` and `kg_co2e`. When a declared total and component totals coexist they must reconcile.
+
+Comparisons use equal completed service over the same horizon. Each eligible plan receives cost and physical deltas relative to the baseline. An actual included charge is disclosed within cost. The shadow adjustment is calculated separately from the emissions change in tonnes. The break-even shadow price is the nonnegative price at which the cost difference including that hypothetical adjustment reaches zero. The front comprises nondominated plans on physical emissions and actual total cost. The model performs an internal comparison of the supplied records. Comparative public product assertions require product-specific rules beyond this calculation. [GHG Protocol Product Standard, chapter 13](https://ghgprotocol.org/product-standard)
+
+## Freight-service emissions and intensity
+
+Article 9(3) of Regulation (EU) 2026/1030 specifies a service-level CO2-equivalent mass and an intensity metric appropriate to the service. Points (a) and (b) concern carriage of freight and freight hub throughput. Article 20 sets 2 December 2030 as the application date for paragraph 3. This profile uses the text published on 12 May 2026. Its scope assumes a service that starts or ends in the Union and meets the disaggregated disclosure conditions of Article 1. The governing articles appear on OJ pages 9, 15–16 and 22. [Regulation (EU) 2026/1030](https://eur-lex.europa.eu/eli/reg/2026/1030/oj/eng).
+
+Call `emissions.transport_chain(elements, reporting)` in Python or `emissions_transport_chain(elements, reporting)` in R. Each call covers one identified service. The optional profile returns calculated metrics. Assessment of the full accounting methodology under Articles 3–7, certification of external tools, verification and disclosure obligations require separate evidence and procedures.
+
+| Field in `reporting` | Input and interpretation |
+|---|---|
+| `id`, `service_kind` | Unique service and either `freight_transport` or `freight_hub`. |
+| `as_of`, `known_at` | ISO disclosure date and information cutoff. The legal version and each record must be available by the stated cutoff. |
+| `scope` | Evidence record for the service. Supply `origin_in_union`, `destination_in_union`, `disaggregated`, `actor_role` and `disclosure_basis`. One confirmed Union endpoint suffices. Qualifying disclosure bases are `contractual_commercial`, `voluntary_commercial`, `union_law` and `national_law`. Use `internal_only` for a purely internal calculation. Roles are `transport_operator`, `transport_service_organiser`, `hub_operator`, `data_intermediary`, `tool_developer`, `database_developer` and `conformity_assessment_body`. |
+| `inventory` | Identifies the expected `element_ids`, `boundary="WTW"`, common `gwp_basis`, and `complete=true` when the service inventory is complete. For carriage, specify a common `distance_basis`. For hub throughput, specify one `hub_id`. |
+
+On each element, supply an `evidence` record with `service_id`, `activity_source`, `factor_source`, `data_basis` (`primary`, `secondary` or `mixed`) and `gwp_basis`. Every scope, inventory and element evidence record needs an `id`, inclusive `valid_from` and inclusive `known_from`. Optional `valid_to` and `known_to` are exclusive. The dates qualify use of the particular record for the stated service report. Supply underlying measurements, factor units and split factors through the element fields. Each `activity_id` must denote one distinct physical emission activity. The caller establishes the source, completeness, fitness and GWP of those inputs.
+
+For freight carriage the numerator includes all attributed vehicle and hub WTW emissions. The denominator sums shipment tonne-kilometres over distinct `leg_id` values on the declared distance basis. Multiple directly accounted energy streams for one leg must agree on its freight activity. A whole-leg intensity model overlaps a second model of the same leg. For a hub service the numerator includes each attributable energy activity and the denominator counts each cargo passage through the named hub once. Two meters for the same passage must carry the same `throughput_id` and agree on tonnes. A later separate passage needs its own identifier.
+
+The packaged `freight_service_output.json` contains both input examples. For carriage, 34 litres at a 50% freight allocation and 3 kg CO2e/litre contribute 51 kg. Rail adds 12 kg and the hub adds 1 kg. The full service is 64 kg over 250 tkm, or 0.256 kg CO2e/tkm. In the hub case, two activities each emit 1 kg for one five-tonne consignment. A second three-tonne passage adds 3 kg. The total is 5 kg over 8 t, or 0.625 kg CO2e/t.
+
+```r
+file <- system.file("extdata", "freight_service_output.json", package="scmopencore")
+examples <- jsonlite::read_json(file, simplifyVector=FALSE)
+freight <- do.call(scmopencore::emissions_transport_chain, examples$freight_transport)
+hub <- do.call(scmopencore::emissions_transport_chain, examples$freight_hub)
+stopifnot(freight$status=="OK", freight$value$intensity=="0.256",
+          hub$value$intensity_unit=="kgCO2e/t", hub$value$intensity=="0.625")
+```
+
+`service_total_kg_co2e`, `activity_quantity`, `intensity` and their units report the complete calculation. `evidence` and `elements` identify contributing source records, factor identifiers, activity quantities and allocation amounts. `known_kg_wtw` is the quantified subtotal when a declared element or its factor is unavailable. An incomplete boundary yields no complete mass or intensity. A zero denominator preserves an established mass and leaves the intensity undefined. Explicit overlap and incompatible boundaries block the calculation. Values are calculated from the supplied data without a finding of legal conformity.

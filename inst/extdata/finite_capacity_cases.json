@@ -1,0 +1,312 @@
+{
+  "split": {
+    "supply": {
+      "P": 1,
+      "S": 1
+    },
+    "orders": [
+      {
+        "id": "K",
+        "tier": 1,
+        "margin": "10",
+        "requirements": {
+          "P": 3,
+          "S": 1
+        },
+        "mandatory": false
+      }
+    ],
+    "partial_deliveries": [
+      {
+        "id": "d1",
+        "order": "K",
+        "quantities": {
+          "P": 1
+        }
+      },
+      {
+        "id": "d2",
+        "order": "K",
+        "quantities": {
+          "P": 1
+        }
+      }
+    ]
+  },
+  "otif": {
+    "supply": {
+      "C": 0
+    },
+    "orders": [
+      {
+        "id": "P",
+        "tier": 1,
+        "margin": 10,
+        "requirements": {
+          "C": 1
+        },
+        "mandatory": false,
+        "due_day": 0,
+        "daily_penalty": 2
+      }
+    ],
+    "originally_promised": {
+      "P": 0
+    },
+    "frozen": [],
+    "horizon_day": 3,
+    "receipts": [
+      {
+        "id": "R",
+        "day": 2,
+        "pool": "C",
+        "qty": 1
+      }
+    ],
+    "delivery_evidence": {
+      "as_of_day": 2,
+      "complete_through_day": 2,
+      "required_quantity": {
+        "P": 2
+      },
+      "shipments": [
+        {
+          "id": "first",
+          "order": "P",
+          "day": 0,
+          "known_day": 0,
+          "quantity": 1
+        },
+        {
+          "id": "second",
+          "order": "P",
+          "day": 2,
+          "known_day": 2,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  "relocation": {
+    "sites": [
+      {
+        "id": "OLD",
+        "capacity": 0,
+        "fixed_cost": 1,
+        "mandatory_open": true
+      },
+      {
+        "id": "NEW",
+        "capacity": 0,
+        "fixed_cost": 1,
+        "mandatory_open": true
+      }
+    ],
+    "lanes": [
+      {
+        "id": "O",
+        "site": "OLD",
+        "customer": "X",
+        "capacity": 5,
+        "unit_cost": 1
+      },
+      {
+        "id": "N",
+        "site": "NEW",
+        "customer": "Y",
+        "capacity": 5,
+        "unit_cost": 2
+      }
+    ],
+    "demand": {
+      "X": [
+        2,
+        2
+      ],
+      "Y": [
+        0,
+        2
+      ]
+    },
+    "transition": {
+      "horizon": 2,
+      "assets": [
+        {
+          "id": "LINE",
+          "capacity": 4,
+          "shareable": true,
+          "placements": [
+            {
+              "site": "OLD",
+              "from_day": 0,
+              "until_day": 2
+            },
+            {
+              "site": "NEW",
+              "from_day": 1,
+              "until_day": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "express": {
+    "nodes": [
+      "A",
+      "B",
+      "X",
+      "Y"
+    ],
+    "supply": [
+      {
+        "id": "A",
+        "node": "A",
+        "qty": 1,
+        "day": 0
+      },
+      {
+        "id": "B",
+        "node": "B",
+        "qty": 1,
+        "day": 0
+      }
+    ],
+    "demand": [
+      {
+        "id": "X",
+        "node": "X",
+        "qty": 1,
+        "day": 1
+      },
+      {
+        "id": "Y",
+        "node": "Y",
+        "qty": 1,
+        "day": 1
+      }
+    ],
+    "departures": [
+      {
+        "id": "EA",
+        "from": "A",
+        "to": "X",
+        "capacity": 1,
+        "unit_cost": 1,
+        "departure_day": 0,
+        "arrival_day": 1
+      },
+      {
+        "id": "EB",
+        "from": "B",
+        "to": "Y",
+        "capacity": 1,
+        "unit_cost": 1,
+        "departure_day": 0,
+        "arrival_day": 1
+      },
+      {
+        "id": "RA",
+        "from": "A",
+        "to": "X",
+        "capacity": 1,
+        "unit_cost": 7,
+        "departure_day": 0,
+        "arrival_day": 1
+      },
+      {
+        "id": "RB",
+        "from": "B",
+        "to": "Y",
+        "capacity": 1,
+        "unit_cost": 4,
+        "departure_day": 0,
+        "arrival_day": 1
+      }
+    ],
+    "horizon_day": 1,
+    "shared_capacity": [
+      {
+        "id": "emergency-contract",
+        "departures": [
+          "EA",
+          "EB"
+        ],
+        "capacity": 1
+      }
+    ]
+  },
+  "routes": {
+    "stops": [
+      {
+        "id": "A",
+        "location": "L",
+        "earliest": 0,
+        "latest": 0,
+        "duration": 1,
+        "load_change": 3,
+        "volume_change": 4
+      },
+      {
+        "id": "B",
+        "location": "L",
+        "earliest": 1,
+        "latest": 1,
+        "duration": 1,
+        "load_change": 3,
+        "volume_change": 2
+      },
+      {
+        "id": "C",
+        "location": "L",
+        "earliest": 2,
+        "latest": 2,
+        "duration": 1,
+        "load_change": -3,
+        "volume_change": -4
+      },
+      {
+        "id": "D",
+        "location": "L",
+        "earliest": 3,
+        "latest": 3,
+        "duration": 1,
+        "load_change": -3,
+        "volume_change": -2
+      }
+    ],
+    "vehicles": [
+      {
+        "id": "T",
+        "depot": "L",
+        "capacity": 6,
+        "initial_load": 0,
+        "volume_capacity": 6,
+        "initial_volume": 0,
+        "shift_start": 0,
+        "shift_end": 4
+      }
+    ],
+    "travel_time": {
+      "L": {
+        "L": 0
+      }
+    },
+    "distance": {
+      "L": {
+        "L": 0
+      }
+    },
+    "pairs": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ]
+    ],
+    "method": "exact"
+  }
+}

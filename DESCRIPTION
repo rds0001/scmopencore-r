@@ -1,0 +1,17 @@
+Package: scmopencore
+Type: Package
+Title: Offline Supply Chain Planning and Decision Analysis
+Version: 0.1.0
+Authors@R: c(person("RiskDataScience GmbH", role = c("aut", "cph")),
+    person("Dr. Dimitrios", "Geromichalos", role = "cre", email = "riskdatascience@web.de"))
+Description: Forecast demand, optimize inventory and allocate scarce materials
+    to customer orders. Combine material requirements planning, finite capacity
+    scheduling and procurement to compare delivery dates, margins and funding
+    needs. Estimate freight and product emissions, assess carbon border costs
+    and check deforestation evidence. Calculations run offline in R using
+    local data or reproducible industrial examples.
+License: AGPL-3
+Copyright: 2026 RiskDataScience GmbH
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Imports: digest, jsonlite, lpSolve

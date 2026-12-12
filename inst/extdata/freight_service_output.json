@@ -1,0 +1,232 @@
+{
+  "freight_transport": {
+    "elements": [
+      {
+        "id": "leg1",
+        "activity_id": "leg1",
+        "kind": "vehicle",
+        "unit": "L",
+        "factor_unit": "L",
+        "factor_id": "factor-leg1",
+        "wtt_factor": "1",
+        "ttw_factor": "2",
+        "evidence": {
+          "valid_from": "2030-01-01",
+          "known_from": "2030-11-30",
+          "id": "basis-leg1",
+          "service_id": "S",
+          "data_basis": "mixed",
+          "leg_id": "leg1",
+          "hub_id": "terminal",
+          "activity_source": "meter-leg1",
+          "factor_source": "registry-leg1",
+          "gwp_basis": "AR6 GWP100",
+          "distance_basis": "supplied leg distance"
+        },
+        "loaded_km": 100,
+        "empty_km": 20,
+        "loaded_energy_per_km": "0.3",
+        "empty_energy_per_km": "0.2",
+        "shipment_tkm": 200,
+        "total_tkm": 400
+      },
+      {
+        "id": "leg2",
+        "activity_id": "leg2",
+        "kind": "intensity",
+        "unit": "TKM",
+        "factor_unit": "TKM",
+        "factor_id": "factor-leg2",
+        "wtt_factor": "0.04",
+        "ttw_factor": "0.2",
+        "evidence": {
+          "valid_from": "2030-01-01",
+          "known_from": "2030-11-30",
+          "id": "basis-leg2",
+          "service_id": "S",
+          "data_basis": "mixed",
+          "leg_id": "leg2",
+          "hub_id": "terminal",
+          "activity_source": "meter-leg2",
+          "factor_source": "registry-leg2",
+          "gwp_basis": "AR6 GWP100",
+          "distance_basis": "supplied leg distance"
+        },
+        "shipment_tkm": 50
+      },
+      {
+        "id": "hub",
+        "activity_id": "hub",
+        "kind": "hub",
+        "unit": "KWH",
+        "factor_unit": "KWH",
+        "factor_id": "factor-hub",
+        "wtt_factor": "0.2",
+        "ttw_factor": "0",
+        "evidence": {
+          "valid_from": "2030-01-01",
+          "known_from": "2030-11-30",
+          "id": "basis-hub",
+          "service_id": "S",
+          "data_basis": "mixed",
+          "leg_id": "hub",
+          "hub_id": "terminal",
+          "activity_source": "meter-hub",
+          "factor_source": "registry-hub",
+          "gwp_basis": "AR6 GWP100",
+          "distance_basis": "supplied leg distance"
+        },
+        "energy": 20,
+        "shipment_t": 5,
+        "total_t": 20
+      }
+    ],
+    "reporting": {
+      "id": "S",
+      "service_kind": "freight_transport",
+      "as_of": "2030-12-02",
+      "known_at": "2030-12-02",
+      "scope": {
+        "valid_from": "2030-01-01",
+        "known_from": "2030-11-30",
+        "id": "contract-17",
+        "origin_in_union": false,
+        "destination_in_union": true,
+        "disaggregated": true,
+        "disclosure_basis": "contractual_commercial",
+        "actor_role": "transport_service_organiser"
+      },
+      "inventory": {
+        "valid_from": "2030-01-01",
+        "known_from": "2030-11-30",
+        "id": "boundary",
+        "complete": true,
+        "element_ids": [
+          "leg1",
+          "leg2",
+          "hub"
+        ],
+        "gwp_basis": "AR6 GWP100",
+        "boundary": "WTW",
+        "hub_id": "terminal",
+        "distance_basis": "supplied leg distance"
+      }
+    }
+  },
+  "freight_hub": {
+    "elements": [
+      {
+        "id": "hub",
+        "activity_id": "hub",
+        "kind": "hub",
+        "unit": "KWH",
+        "factor_unit": "KWH",
+        "factor_id": "factor-hub",
+        "wtt_factor": "0.2",
+        "ttw_factor": "0",
+        "evidence": {
+          "valid_from": "2030-01-01",
+          "known_from": "2030-11-30",
+          "id": "basis-hub",
+          "service_id": "S",
+          "data_basis": "mixed",
+          "leg_id": "hub",
+          "hub_id": "terminal",
+          "activity_source": "meter-hub",
+          "factor_source": "registry-hub",
+          "gwp_basis": "AR6 GWP100",
+          "distance_basis": "supplied leg distance",
+          "throughput_id": "inbound-X"
+        },
+        "energy": 20,
+        "shipment_t": 5,
+        "total_t": 20
+      },
+      {
+        "id": "cool",
+        "activity_id": "cool",
+        "kind": "hub",
+        "unit": "KWH",
+        "factor_unit": "KWH",
+        "factor_id": "factor-cool",
+        "wtt_factor": "0.4",
+        "ttw_factor": 0,
+        "evidence": {
+          "valid_from": "2030-01-01",
+          "known_from": "2030-11-30",
+          "id": "basis-cool",
+          "service_id": "S",
+          "data_basis": "mixed",
+          "leg_id": "cool",
+          "hub_id": "terminal",
+          "activity_source": "meter-cool",
+          "factor_source": "registry-cool",
+          "gwp_basis": "AR6 GWP100",
+          "distance_basis": "supplied leg distance",
+          "throughput_id": "inbound-X"
+        },
+        "energy": 10,
+        "shipment_t": 5,
+        "total_t": 20
+      },
+      {
+        "id": "bulk",
+        "activity_id": "bulk",
+        "kind": "hub",
+        "unit": "L",
+        "factor_unit": "L",
+        "factor_id": "factor-bulk",
+        "wtt_factor": 0,
+        "ttw_factor": "0.5",
+        "evidence": {
+          "valid_from": "2030-01-01",
+          "known_from": "2030-11-30",
+          "id": "basis-bulk",
+          "service_id": "S",
+          "data_basis": "mixed",
+          "leg_id": "bulk",
+          "hub_id": "terminal",
+          "activity_source": "meter-bulk",
+          "factor_source": "registry-bulk",
+          "gwp_basis": "AR6 GWP100",
+          "distance_basis": "supplied leg distance",
+          "throughput_id": "inbound-Y"
+        },
+        "energy": 12,
+        "shipment_t": 3,
+        "total_t": 6
+      }
+    ],
+    "reporting": {
+      "id": "S",
+      "service_kind": "freight_hub",
+      "as_of": "2030-12-02",
+      "known_at": "2030-12-02",
+      "scope": {
+        "valid_from": "2030-01-01",
+        "known_from": "2030-11-30",
+        "id": "contract-17",
+        "origin_in_union": false,
+        "destination_in_union": true,
+        "disaggregated": true,
+        "disclosure_basis": "contractual_commercial",
+        "actor_role": "transport_service_organiser"
+      },
+      "inventory": {
+        "valid_from": "2030-01-01",
+        "known_from": "2030-11-30",
+        "id": "boundary",
+        "complete": true,
+        "element_ids": [
+          "hub",
+          "cool",
+          "bulk"
+        ],
+        "gwp_basis": "AR6 GWP100",
+        "boundary": "WTW",
+        "hub_id": "terminal",
+        "distance_basis": "supplied leg distance"
+      }
+    }
+  }
+}

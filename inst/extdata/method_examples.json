@@ -1,0 +1,3236 @@
+{
+  "data.validate": {
+    "tables": {
+      "M": [
+        {
+          "id": "A"
+        },
+        {
+          "id": "A"
+        }
+      ],
+      "O": [
+        {
+          "id": "X",
+          "item": "B"
+        }
+      ]
+    },
+    "contracts": {
+      "M": {
+        "key": [
+          "id"
+        ],
+        "fields": {
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "O": {
+        "key": [
+          "id"
+        ],
+        "fields": {
+          "id": {
+            "type": "string"
+          },
+          "item": {
+            "type": "string"
+          }
+        },
+        "references": [
+          {
+            "field": "item",
+            "target_table": "M",
+            "target_field": "id"
+          }
+        ]
+      }
+    }
+  },
+  "data.unit_convert": {
+    "qty": "1250",
+    "from_uom": "G",
+    "to_uom": "KG",
+    "density_kg_per_l": null
+  },
+  "data.asof": {
+    "records": [
+      {
+        "id": "R1",
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "known_from": "2026-01-01",
+        "known_to": "2026-03-01",
+        "value": "100"
+      },
+      {
+        "id": "R2",
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "known_from": "2026-03-01",
+        "known_to": null,
+        "value": "90"
+      }
+    ],
+    "as_of": "2026-02-01",
+    "known_at": "2026-02-15"
+  },
+  "data.replay_inventory": {
+    "opening": {
+      "A": 8,
+      "B": 0
+    },
+    "cutoff": 4,
+    "known_at": 3,
+    "events": [
+      {
+        "id": "R",
+        "day": 0,
+        "known_day": 0,
+        "sequence": 0,
+        "location": "A",
+        "kind": "reserve",
+        "qty": 3,
+        "commitment_id": "P"
+      },
+      {
+        "id": "I",
+        "day": 1,
+        "known_day": 1,
+        "sequence": 0,
+        "location": "A",
+        "kind": "issue",
+        "qty": 2,
+        "commitment_id": "P"
+      },
+      {
+        "id": "D",
+        "day": 2,
+        "known_day": 2,
+        "sequence": 0,
+        "location": "A",
+        "kind": "dispatch",
+        "qty": 3,
+        "destination": "B",
+        "transfer_id": "T"
+      },
+      {
+        "id": "G",
+        "day": 3,
+        "known_day": 3,
+        "sequence": 0,
+        "location": "B",
+        "kind": "receive_transfer",
+        "qty": 2,
+        "transfer_id": "T"
+      },
+      {
+        "id": "L",
+        "day": 4,
+        "known_day": 4,
+        "sequence": 0,
+        "location": "A",
+        "kind": "receipt",
+        "qty": 100
+      }
+    ]
+  },
+  "metrics.service": {
+    "lines": [
+      {
+        "id": "A",
+        "order_id": "P",
+        "qty": 2,
+        "original_due_day": 4
+      },
+      {
+        "id": "B",
+        "order_id": "P",
+        "qty": 2,
+        "original_due_day": 4
+      },
+      {
+        "id": "C",
+        "order_id": "Q",
+        "qty": 4,
+        "original_due_day": 7
+      }
+    ],
+    "deliveries": [
+      {
+        "id": "L",
+        "line_id": "A",
+        "qty": 4,
+        "day": 3
+      },
+      {
+        "id": "M",
+        "line_id": "B",
+        "qty": 1,
+        "day": 4
+      },
+      {
+        "id": "N",
+        "line_id": "B",
+        "qty": 1,
+        "day": 5
+      }
+    ],
+    "observation_day": 5
+  },
+  "metrics.working_capital": {
+    "start_day": 0,
+    "end_day": 10,
+    "balances": [
+      {
+        "day": 0,
+        "inventory": 4,
+        "receivables": 6,
+        "payables": 2
+      },
+      {
+        "day": 5,
+        "inventory": 8,
+        "receivables": 2,
+        "payables": 4
+      },
+      {
+        "day": 10,
+        "inventory": 99,
+        "receivables": 99,
+        "payables": 99
+      }
+    ],
+    "sales": 20,
+    "cogs": 15,
+    "purchases": 10
+  },
+  "demand.segment": {
+    "history": {
+      "A": [
+        2,
+        2,
+        null,
+        {
+          "qty": 0,
+          "stockout": true
+        }
+      ],
+      "B": [
+        0,
+        0
+      ]
+    },
+    "unit_values": {
+      "A": 3,
+      "B": 1
+    },
+    "abc_thresholds": [
+      "0.7",
+      "0.9"
+    ],
+    "criticality": {
+      "B": "high"
+    }
+  },
+  "demand.forecast_baseline": {
+    "series": [
+      7,
+      12,
+      null,
+      13
+    ],
+    "horizon": 3,
+    "method": "seasonal_naive",
+    "seasonal_period": 2,
+    "missing_policy": "skip_missing"
+  },
+  "demand.fit_ets": {
+    "series": [
+      2,
+      6,
+      999
+    ],
+    "training_cutoff": 2,
+    "horizon": 2,
+    "alpha": "0.5",
+    "initial_level": "2"
+  },
+  "demand.fit_arima": {
+    "series": [
+      1,
+      3,
+      5,
+      999
+    ],
+    "training_cutoff": 3,
+    "horizon": 2,
+    "order": [
+      0,
+      1,
+      0
+    ]
+  },
+  "demand.fit_regression": {
+    "design_matrix": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "target": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "future_design": [
+      [
+        1,
+        4
+      ]
+    ]
+  },
+  "demand.intermittent": {
+    "series": [
+      0,
+      0
+    ],
+    "horizon": 2,
+    "method": "croston",
+    "alpha": "0.5",
+    "beta": "0.5",
+    "initial_size": "4",
+    "initial_interval": "2",
+    "initial_probability": "0.5"
+  },
+  "demand.reconcile": {
+    "base_forecasts": [
+      11,
+      2,
+      6
+    ],
+    "summing_matrix": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "method": "ols"
+  },
+  "demand.backtest": {
+    "series": [
+      4,
+      4,
+      6
+    ],
+    "origins": [
+      1
+    ],
+    "horizons": [
+      1,
+      2
+    ]
+  },
+  "demand.offer_scenarios": {
+    "firm_orders": [
+      {
+        "id": "F",
+        "material": "M",
+        "qty": "2"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "A",
+        "group": "PROJECT",
+        "material": "M",
+        "qty": "3"
+      },
+      {
+        "id": "B",
+        "group": "PROJECT",
+        "material": "M",
+        "qty": "5"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "WIN_A",
+        "weight": "0.4",
+        "selected": [
+          "A"
+        ]
+      },
+      {
+        "id": "WIN_B",
+        "weight": "0.6",
+        "selected": [
+          "B"
+        ]
+      }
+    ]
+  },
+  "demand.consume_forecast": {
+    "forecasts": {
+      "W1": "100",
+      "W2": "80"
+    },
+    "orders": [
+      {
+        "id": "A",
+        "period": "W1",
+        "qty": "60"
+      },
+      {
+        "id": "B",
+        "period": "W1",
+        "qty": "50"
+      },
+      {
+        "id": "C",
+        "period": "W2",
+        "qty": "20"
+      }
+    ]
+  },
+  "demand.reservation_value": {
+    "scenarios": [
+      {
+        "id": "H",
+        "weight": "0.25",
+        "demand": 5,
+        "unit_margin": 10,
+        "displacement_per_unit": 2
+      },
+      {
+        "id": "L",
+        "weight": "0.75",
+        "demand": 2,
+        "unit_margin": 10,
+        "displacement_per_unit": 2
+      }
+    ],
+    "baseline_capacity": 3,
+    "option_capacity": 3,
+    "reservation_fee": 4,
+    "exercise_cost": 2
+  },
+  "bom.validate_dag": {
+    "edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ]
+  },
+  "bom.explode": {
+    "root": "KIT",
+    "qty": "9",
+    "edges": [
+      {
+        "parent": "KIT",
+        "child": "MOD",
+        "coefficient": "2",
+        "scrap": "0.1",
+        "scrap_mode": "loss"
+      },
+      {
+        "parent": "MOD",
+        "child": "RAW",
+        "coefficient": "3",
+        "scrap": "0.2",
+        "scrap_mode": "loss"
+      }
+    ]
+  },
+  "bom.select_configuration": {
+    "candidates": [
+      {
+        "id": "A",
+        "valid_from": 0,
+        "valid_to": 3,
+        "additional_cost": 0,
+        "requires": [
+          "a"
+        ],
+        "components": {
+          "K": 1
+        }
+      },
+      {
+        "id": "B",
+        "valid_from": 0,
+        "valid_to": null,
+        "additional_cost": 1,
+        "requires": [
+          "b"
+        ],
+        "components": {
+          "K": 1
+        }
+      },
+      {
+        "id": "C",
+        "valid_from": 0,
+        "valid_to": null,
+        "additional_cost": 2,
+        "requires": [
+          "c"
+        ],
+        "components": {
+          "K": 1
+        }
+      }
+    ],
+    "facts": {
+      "a": true,
+      "c": true
+    },
+    "as_of": 3
+  },
+  "bom.change_impact": {
+    "old_requirements": {
+      "A": 4
+    },
+    "new_requirements": {
+      "B": 5
+    },
+    "available": {
+      "A": 3,
+      "B": 1
+    },
+    "reuse_rules": [
+      {
+        "source": "A",
+        "target": "B",
+        "factor": 2,
+        "qualified": true
+      }
+    ]
+  },
+  "bom.pegging": {
+    "demands": [
+      {
+        "id": "D",
+        "material": "M",
+        "day": 1,
+        "qty": 3
+      }
+    ],
+    "supplies": [
+      {
+        "id": "V",
+        "material": "M",
+        "day": 0,
+        "qty": 2
+      },
+      {
+        "id": "X",
+        "material": "M",
+        "day": 2,
+        "qty": 4
+      }
+    ]
+  },
+  "planning.mrp": {
+    "demand": [
+      2,
+      3,
+      1
+    ],
+    "scheduled_receipts": [
+      0,
+      0,
+      0
+    ],
+    "initial_stock": 2,
+    "lead_time": 1,
+    "minimum_lot": 3,
+    "lot_multiple": 2,
+    "safety_stock": 0,
+    "working_days": [
+      1,
+      2,
+      5
+    ]
+  },
+  "planning.wagner_whitin": {
+    "demand": [
+      2,
+      4,
+      1
+    ],
+    "setup_cost": 5,
+    "holding_cost": 1
+  },
+  "planning.capacitated_lot": {
+    "demand": [
+      1,
+      3
+    ],
+    "capacity": [
+      3,
+      1
+    ],
+    "setup_cost": 2,
+    "unit_cost": 1,
+    "holding_cost": 1
+  },
+  "planning.drp": {
+    "demand": {
+      "A": [
+        0,
+        0,
+        0
+      ],
+      "B": [
+        0,
+        2,
+        3
+      ]
+    },
+    "opening": {
+      "A": 3,
+      "B": 0
+    },
+    "lanes": [
+      {
+        "id": "L",
+        "source": "A",
+        "destination": "B",
+        "lead_time": 1,
+        "capacity": 2
+      }
+    ]
+  },
+  "inventory.eoq": {
+    "annual_demand": "1200",
+    "order_cost": "25",
+    "annual_holding_cost": "6"
+  },
+  "inventory.feasible_lot": {
+    "annual_demand": "900",
+    "order_cost": "2",
+    "annual_holding_cost": "9",
+    "moq": "25",
+    "multiple": "10",
+    "max_qty": "90"
+  },
+  "inventory.safety_stock": {
+    "mean_daily_demand": "4",
+    "sd_daily_demand": "3",
+    "mean_lead_days": "4",
+    "sd_lead_days": "2",
+    "z": "3",
+    "iid_demand": true,
+    "independent_lead": true
+  },
+  "inventory.newsvendor": {
+    "demand": [
+      {
+        "qty": "0",
+        "prob": "0.1"
+      },
+      {
+        "qty": "10",
+        "prob": "0.2"
+      },
+      {
+        "qty": "20",
+        "prob": "0.5"
+      },
+      {
+        "qty": "30",
+        "prob": "0.2"
+      }
+    ],
+    "underage_cost": "8",
+    "overage_cost": "2"
+  },
+  "inventory.policy": {
+    "demand": [
+      1,
+      3
+    ],
+    "opening_lots": [
+      {
+        "id": "E",
+        "qty": 2,
+        "expiry_day": 1,
+        "disposal_right": true
+      },
+      {
+        "id": "N",
+        "qty": 8,
+        "expiry_day": null,
+        "disposal_right": false
+      }
+    ],
+    "receipts": [],
+    "policy": "sQ",
+    "parameters": {
+      "reorder_point": 0,
+      "order_qty": 5
+    },
+    "lead_times": [
+      1,
+      1
+    ],
+    "shortage_mode": "lost_sales",
+    "issuing": "fefo",
+    "review_days": []
+  },
+  "inventory.service_metrics": {
+    "trace": [
+      {
+        "day": 0,
+        "demand": 2,
+        "immediate": 2
+      },
+      {
+        "day": 1,
+        "demand": 1,
+        "immediate": 0
+      },
+      {
+        "day": 2,
+        "demand": 1,
+        "immediate": 1
+      }
+    ],
+    "cycle_ends": [
+      0,
+      1
+    ]
+  },
+  "inventory.discount_lot": {
+    "annual_demand": 12,
+    "order_cost": 0,
+    "holding_rate": 0,
+    "price_tiers": [
+      {
+        "min_qty": 1,
+        "unit_price": 10
+      },
+      {
+        "min_qty": 4,
+        "unit_price": 7
+      }
+    ],
+    "model": "all_units",
+    "moq": 1,
+    "multiple": 2,
+    "max_qty": 4
+  },
+  "multiechelon.echelon_stock": {
+    "root": "A",
+    "edges": [
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "inventory": [
+      {
+        "id": "L",
+        "node": "A",
+        "qty": 7,
+        "disposal_right": true
+      },
+      {
+        "id": "C",
+        "node": "B",
+        "qty": 9,
+        "disposal_right": false
+      }
+    ],
+    "transit": [
+      {
+        "id": "T",
+        "from": "A",
+        "to": "B",
+        "qty": 3,
+        "disposal_right": true
+      }
+    ],
+    "external_backorders": {
+      "B": 2
+    }
+  },
+  "multiechelon.risk_pooling": {
+    "means": [
+      10,
+      20
+    ],
+    "covariance": [
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "weights": [
+      1,
+      1
+    ],
+    "service_factor": 2
+  },
+  "multiechelon.guaranteed_service": {
+    "stages": [
+      {
+        "id": "A",
+        "parent": null,
+        "processing_time": 2,
+        "inbound_service": 0,
+        "service_times": [
+          0,
+          1
+        ],
+        "mean_demand": 2,
+        "holding_cost": 3,
+        "demand_bound": [
+          0,
+          3,
+          7
+        ]
+      }
+    ]
+  },
+  "multiechelon.rebalance": {
+    "opening": {
+      "A": 5,
+      "B": 0
+    },
+    "demand": {
+      "A": 1,
+      "B": 4
+    },
+    "protected": {
+      "A": 2,
+      "B": 0
+    },
+    "lanes": [
+      {
+        "id": "L",
+        "from": "A",
+        "to": "B",
+        "capacity": 4,
+        "unit_cost": 2,
+        "eligible": true,
+        "timely": true
+      }
+    ],
+    "shortage_cost": 10
+  },
+  "promise.atp": {
+    "initial_free_qty": "10",
+    "protected_qty": "1",
+    "promise_day": 2,
+    "horizon_day": 3,
+    "receipts": [
+      {
+        "day": 2,
+        "qty": "8"
+      }
+    ],
+    "commitments": [
+      {
+        "day": 1,
+        "qty": "6"
+      },
+      {
+        "day": 3,
+        "qty": "9"
+      }
+    ]
+  },
+  "promise.ctp": {
+    "operations": [
+      {
+        "id": "A",
+        "ready_day": 0,
+        "predecessors": [],
+        "modes": [
+          {
+            "id": "M",
+            "duration": 2,
+            "loads": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "ready_day": 0,
+        "predecessors": [
+          "A"
+        ],
+        "modes": [
+          {
+            "id": "M",
+            "duration": 1,
+            "loads": {
+              "R": 1
+            }
+          }
+        ]
+      }
+    ],
+    "capacities": {
+      "R": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "material_demand": {
+      "A": {
+        "P": 1
+      }
+    },
+    "opening": {
+      "P": 0
+    },
+    "receipts": [
+      {
+        "id": "T",
+        "material": "P",
+        "day": 1,
+        "qty": 1
+      }
+    ],
+    "gates": {
+      "A": true,
+      "B": true
+    }
+  },
+  "promise.prerequisites": {
+    "requirements": {
+      "all": [
+        "X",
+        {
+          "any": [
+            "Y",
+            "Z"
+          ]
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "id": "X",
+        "status": true,
+        "known_day": 1,
+        "valid_from": 1,
+        "valid_to": 3
+      },
+      {
+        "id": "Z",
+        "status": false,
+        "known_day": 0,
+        "valid_from": 0,
+        "valid_to": null
+      }
+    ],
+    "as_of": 2,
+    "known_at": 2
+  },
+  "promise.compare_variants": {
+    "variants": [
+      {
+        "id": "A",
+        "finish_day": 3,
+        "cost": 20,
+        "emissions": 1,
+        "qualified": true,
+        "complete": true,
+        "equivalent": true
+      },
+      {
+        "id": "B",
+        "finish_day": 4,
+        "cost": 10,
+        "emissions": 1,
+        "qualified": true,
+        "complete": true,
+        "equivalent": true
+      },
+      {
+        "id": "C",
+        "finish_day": 2,
+        "cost": 1,
+        "emissions": 1,
+        "qualified": false,
+        "complete": true,
+        "equivalent": true
+      }
+    ]
+  },
+  "allocation.optimize": {
+    "supply": {
+      "CORE": "6"
+    },
+    "orders": [
+      {
+        "id": "A",
+        "tier": 1,
+        "requirements": {
+          "CORE": "4"
+        },
+        "margin": "-8",
+        "mandatory": false
+      },
+      {
+        "id": "B",
+        "tier": 3,
+        "requirements": {
+          "CORE": "4"
+        },
+        "margin": "100",
+        "mandatory": false
+      },
+      {
+        "id": "C",
+        "tier": 3,
+        "requirements": {
+          "CORE": "2"
+        },
+        "margin": "30",
+        "mandatory": false
+      }
+    ]
+  },
+  "allocation.ration": {
+    "available": 5,
+    "claims": {
+      "A": 1,
+      "B": 3,
+      "C": 3
+    },
+    "protected": {
+      "A": 1
+    }
+  },
+  "allocation.repromise": {
+    "supply": {
+      "M": 1
+    },
+    "orders": [
+      {
+        "id": "A",
+        "tier": 1,
+        "requirements": {
+          "M": 1
+        },
+        "margin": 6,
+        "mandatory": false
+      },
+      {
+        "id": "B",
+        "tier": 1,
+        "requirements": {
+          "M": 1
+        },
+        "margin": -2,
+        "mandatory": false
+      }
+    ],
+    "originally_promised": [
+      "B"
+    ],
+    "frozen": [
+      "B"
+    ]
+  },
+  "allocation.capacity_value": {
+    "supply": {
+      "M": 1
+    },
+    "orders": [
+      {
+        "id": "A",
+        "tier": 1,
+        "requirements": {
+          "M": 1
+        },
+        "margin": 6,
+        "mandatory": false
+      },
+      {
+        "id": "B",
+        "tier": 1,
+        "requirements": {
+          "M": 1
+        },
+        "margin": -2,
+        "mandatory": false
+      }
+    ],
+    "changes": [
+      {
+        "id": "C",
+        "additional_capacity": {
+          "M": 1
+        },
+        "cost": 1
+      }
+    ]
+  },
+  "schedule.capacity_check": {
+    "capacity": "1",
+    "jobs": [
+      {
+        "id": "A",
+        "start": 0,
+        "duration": 1,
+        "load": "1"
+      },
+      {
+        "id": "B",
+        "start": 1,
+        "duration": 1,
+        "load": "1"
+      }
+    ]
+  },
+  "schedule.aggregate_plan": {
+    "demand": [
+      0,
+      2
+    ],
+    "capacities": {
+      "regular": [
+        2,
+        0
+      ]
+    },
+    "unit_costs": {
+      "regular": 1
+    },
+    "holding_cost": 1,
+    "backlog_cost": 10
+  },
+  "schedule.job_shop": {
+    "operations": [
+      {
+        "id": "A",
+        "ready_day": 0,
+        "predecessors": [],
+        "modes": [
+          {
+            "id": "M",
+            "duration": 2,
+            "loads": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "ready_day": 0,
+        "predecessors": [
+          "A"
+        ],
+        "modes": [
+          {
+            "id": "M",
+            "duration": 1,
+            "loads": {
+              "R": 1
+            }
+          }
+        ]
+      }
+    ],
+    "capacities": {
+      "R": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "schedule.dispatch": {
+    "jobs": [
+      {
+        "id": "A",
+        "duration": 2,
+        "ready_day": 0,
+        "due_day": 1
+      },
+      {
+        "id": "B",
+        "duration": 1,
+        "ready_day": 0,
+        "due_day": 2
+      }
+    ],
+    "available_days": [
+      0,
+      2,
+      3
+    ],
+    "rule": "edd"
+  },
+  "schedule.execution_bindings": {
+    "operations": [
+      {
+        "id": "X",
+        "planned_work": 5,
+        "completed_work": 2,
+        "actual_start": 1,
+        "resource": "R",
+        "preemptible": false,
+        "consumed_material": {
+          "C": 2
+        }
+      }
+    ],
+    "as_of": 3
+  },
+  "project.critical_path": {
+    "jobs": [
+      {
+        "id": "MATERIAL",
+        "duration": 3,
+        "predecessors": []
+      },
+      {
+        "id": "DOC",
+        "duration": 2,
+        "predecessors": []
+      },
+      {
+        "id": "ASSEMBLY",
+        "duration": 1,
+        "predecessors": [
+          "MATERIAL",
+          "DOC"
+        ]
+      },
+      {
+        "id": "TEST",
+        "duration": 1,
+        "predecessors": [
+          "ASSEMBLY"
+        ]
+      },
+      {
+        "id": "INSTALL",
+        "duration": 1,
+        "predecessors": [
+          "TEST"
+        ]
+      }
+    ]
+  },
+  "project.resource_schedule": {
+    "activities": [
+      {
+        "id": "A",
+        "ready_day": 0,
+        "predecessors": [],
+        "modes": [
+          {
+            "id": "M",
+            "duration": 2,
+            "loads": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "ready_day": 0,
+        "predecessors": [
+          "A"
+        ],
+        "modes": [
+          {
+            "id": "M",
+            "duration": 1,
+            "loads": {
+              "R": 1
+            }
+          }
+        ]
+      }
+    ],
+    "capacities": {
+      "R": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "project.kit_ready": {
+    "requirements": {
+      "A": 2,
+      "B": 1
+    },
+    "opening": {
+      "A": 3,
+      "B": 0
+    },
+    "receipts": [
+      {
+        "id": "G",
+        "material": "B",
+        "day": 1,
+        "qty": 1
+      }
+    ],
+    "prerequisites": {
+      "DOC": 2
+    },
+    "site_windows": [
+      {
+        "start": 1,
+        "end": 3
+      }
+    ],
+    "horizon_day": 3
+  },
+  "project.change_milestones": {
+    "jobs": [
+      {
+        "id": "A",
+        "duration": 1,
+        "predecessors": []
+      },
+      {
+        "id": "B",
+        "duration": 2,
+        "predecessors": [
+          "A"
+        ]
+      }
+    ],
+    "changed_durations": {
+      "A": 3
+    },
+    "milestones": [
+      {
+        "id": "ACCEPT",
+        "requires": [
+          "B"
+        ],
+        "amount": 30,
+        "payment_lag": 2
+      }
+    ]
+  },
+  "network.min_cost_flow": {
+    "supply": {
+      "A": 2,
+      "B": 2
+    },
+    "demand": {
+      "X": 2,
+      "Y": 2
+    },
+    "arcs": [
+      {
+        "id": "AX",
+        "from": "A",
+        "to": "X",
+        "capacity": 1,
+        "cost": "1"
+      },
+      {
+        "id": "AY",
+        "from": "A",
+        "to": "Y",
+        "capacity": 2,
+        "cost": "4"
+      },
+      {
+        "id": "BX",
+        "from": "B",
+        "to": "X",
+        "capacity": 2,
+        "cost": "3"
+      },
+      {
+        "id": "BY",
+        "from": "B",
+        "to": "Y",
+        "capacity": 2,
+        "cost": "1"
+      }
+    ]
+  },
+  "network.facility_location": {
+    "sites": [
+      {
+        "id": "A",
+        "capacity": 3,
+        "fixed_cost": 10
+      },
+      {
+        "id": "B",
+        "capacity": 3,
+        "fixed_cost": 1
+      }
+    ],
+    "demand": {
+      "X": 2
+    },
+    "lanes": [
+      {
+        "id": "AX",
+        "site": "A",
+        "customer": "X",
+        "capacity": 3,
+        "unit_cost": 0,
+        "eligible": true
+      },
+      {
+        "id": "BX",
+        "site": "B",
+        "customer": "X",
+        "capacity": 3,
+        "unit_cost": 2,
+        "eligible": true
+      }
+    ]
+  },
+  "network.transport_plan": {
+    "nodes": [
+      "P",
+      "Q"
+    ],
+    "supply": [
+      {
+        "id": "S",
+        "node": "P",
+        "day": 0,
+        "qty": 2
+      }
+    ],
+    "demand": [
+      {
+        "id": "D",
+        "node": "Q",
+        "day": 2,
+        "qty": 2
+      }
+    ],
+    "departures": [
+      {
+        "id": "L",
+        "from": "P",
+        "to": "Q",
+        "departure_day": 1,
+        "arrival_day": 2,
+        "capacity": 2,
+        "unit_cost": 3
+      }
+    ],
+    "horizon_day": 2,
+    "holding_cost": 1
+  },
+  "network.vehicle_routes": {
+    "stops": [
+      {
+        "id": "S",
+        "location": "X",
+        "earliest": 2,
+        "latest": 3,
+        "duration": 1,
+        "load_change": -1
+      }
+    ],
+    "vehicles": [
+      {
+        "id": "V",
+        "depot": "D",
+        "capacity": 1,
+        "initial_load": 1,
+        "shift_start": 0,
+        "shift_end": 4
+      }
+    ],
+    "travel_time": {
+      "D": {
+        "X": 1,
+        "D": 0
+      },
+      "X": {
+        "D": 1,
+        "X": 0
+      }
+    },
+    "distance": {
+      "D": {
+        "X": 3,
+        "D": 0
+      },
+      "X": {
+        "D": 4,
+        "X": 0
+      }
+    }
+  },
+  "network.load_consolidation": {
+    "shipments": [
+      {
+        "id": "A",
+        "weight": 2,
+        "volume": 1,
+        "ready_day": 0,
+        "latest_day": 2
+      },
+      {
+        "id": "B",
+        "weight": 2,
+        "volume": 1,
+        "ready_day": 1,
+        "latest_day": 2
+      }
+    ],
+    "weight_capacity": 4,
+    "volume_capacity": 3,
+    "fixed_cost": 10,
+    "wait_cost_per_day": 1
+  },
+  "sourcing.concentration": {
+    "volumes": {
+      "A": "1",
+      "B": "1",
+      "C": "2"
+    }
+  },
+  "sourcing.qualify_lanes": {
+    "lanes": [
+      {
+        "id": "L",
+        "material": "C",
+        "revision": "R",
+        "valid_from": 0,
+        "valid_to": 5,
+        "known_day": 0,
+        "arrival_day": 4,
+        "capacity": 3,
+        "committed": 2,
+        "qualified": true,
+        "disposal_right": true,
+        "trade_clear": null
+      }
+    ],
+    "material": "C",
+    "revision": "R",
+    "required_day": 4,
+    "known_at": 0
+  },
+  "sourcing.allocate": {
+    "demand": 2,
+    "lanes": [
+      {
+        "id": "A",
+        "capacity": 2,
+        "minimum_order": 2,
+        "multiple": 2,
+        "qualified": true,
+        "unit_cost": 2,
+        "fixed_cost": 0
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "H",
+        "weight": "0.5",
+        "delivered_fraction": {
+          "A": 1
+        }
+      },
+      {
+        "id": "L",
+        "weight": "0.5",
+        "delivered_fraction": {
+          "A": 0
+        }
+      }
+    ],
+    "shortage_cost": 6
+  },
+  "sourcing.make_or_buy": {
+    "demand": 4,
+    "make_capacity": 2,
+    "buy_capacity": 3,
+    "make_fixed": 1,
+    "make_unit": 2,
+    "buy_fixed": 1,
+    "buy_unit": 4,
+    "opportunity_per_unit": 1
+  },
+  "procurement.match_documents": {
+    "contract_unit_price": "2",
+    "price_tolerance": "0",
+    "qty_tolerance": "0",
+    "received_qty": "10",
+    "previously_invoiced_qty": "6",
+    "invoice_qty": "4",
+    "invoice_unit_price": "2"
+  },
+  "procurement.indexed_price": {
+    "base_price": "100",
+    "fixed_weight": "0.2",
+    "indices": [
+      {
+        "weight": "0.6",
+        "base": "100",
+        "current": "120"
+      },
+      {
+        "weight": "0.2",
+        "base": "100",
+        "current": "50"
+      }
+    ],
+    "freight": "5",
+    "duty": "3"
+  },
+  "procurement.should_cost": {
+    "materials": [
+      {
+        "id": "M",
+        "good_qty": 3,
+        "unit_cost": 2,
+        "yield": "0.75"
+      }
+    ],
+    "processes": [
+      {
+        "id": "P",
+        "time": 2,
+        "rate": 1
+      }
+    ],
+    "lot_size": 2,
+    "setup_cost": 2,
+    "overhead_rate": 0,
+    "profit_rate": "0.2",
+    "profit_basis": "margin"
+  },
+  "procurement.negotiate": {
+    "round_number": 1,
+    "offer": 10,
+    "eligible_terms": true,
+    "target": 9,
+    "walk_away": 12,
+    "approval_limit": "9.5",
+    "concession_curve": [
+      0,
+      "0.5",
+      1
+    ],
+    "deadline": 4,
+    "known_at": 3
+  },
+  "economics.landed_cost": {
+    "qty": 2,
+    "unit_price": 10,
+    "currency": "EUR",
+    "charges": [
+      {
+        "id": "VAT",
+        "amount": 4,
+        "fx_to_currency": "1",
+        "buyer_pays": true,
+        "included_in_price": false,
+        "recoverable": true
+      },
+      {
+        "id": "F",
+        "amount": 2,
+        "fx_to_currency": "1",
+        "buyer_pays": true,
+        "included_in_price": false,
+        "recoverable": false
+      },
+      {
+        "id": "D",
+        "amount": 3,
+        "fx_to_currency": "1",
+        "buyer_pays": true,
+        "included_in_price": true,
+        "recoverable": false
+      }
+    ]
+  },
+  "economics.contribution": {
+    "baseline": [
+      {
+        "id": "R",
+        "kind": "revenue",
+        "amount": 10
+      },
+      {
+        "id": "C",
+        "kind": "variable_cost",
+        "amount": 4
+      }
+    ],
+    "candidate": [
+      {
+        "id": "R",
+        "kind": "revenue",
+        "amount": 10
+      },
+      {
+        "id": "C",
+        "kind": "variable_cost",
+        "amount": 2
+      },
+      {
+        "id": "P",
+        "kind": "penalty",
+        "amount": 1
+      }
+    ],
+    "currency": "EUR"
+  },
+  "economics.cashflow": {
+    "initial_cash": 4,
+    "currency": "EUR",
+    "payments": [
+      {
+        "id": "B",
+        "day": 1,
+        "amount": -9
+      },
+      {
+        "id": "C",
+        "day": 2,
+        "amount": 6,
+        "milestone": "M"
+      },
+      {
+        "id": "D",
+        "day": 1,
+        "amount": 10,
+        "milestone": "X"
+      }
+    ],
+    "milestones": {
+      "M": 3
+    }
+  },
+  "economics.lifecycle_tco": {
+    "alternatives": [
+      {
+        "id": "A",
+        "functional_unit": "kit",
+        "qualified": true,
+        "flows": [
+          {
+            "id": "C",
+            "year": 0,
+            "cost": 20
+          },
+          {
+            "id": "S",
+            "year": 1,
+            "cost": -11
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "functional_unit": "spare",
+        "qualified": true,
+        "flows": []
+      }
+    ],
+    "functional_unit": "kit",
+    "horizon_years": 1,
+    "currency": "EUR",
+    "discount_rate": "0.1"
+  },
+  "economics.recovery_compare": {
+    "delay_days": 12,
+    "daily_penalty": "4000",
+    "penalty_cap": null,
+    "options": [
+      {
+        "id": "AIR",
+        "saved_days": 8,
+        "additional_cost": "15000"
+      },
+      {
+        "id": "SECOND",
+        "saved_days": 12,
+        "additional_cost": "22000"
+      }
+    ]
+  },
+  "resilience.disruption_impact": {
+    "world": {
+      "schema_version": 1,
+      "world_id": "W00_CUSTOMER_SOLUTION",
+      "status": "GENERATED_FIXTURE",
+      "synthetic": true,
+      "currency": "EUR",
+      "quantity_uom": "PCS",
+      "time_basis": {
+        "origin": "DAY_0",
+        "days": "integer working-day indices; every modeled day is a workday",
+        "intervals": "half-open [start,finish)",
+        "horizon_day": 14
+      },
+      "materials": [
+        {
+          "id": "KIT",
+          "description": "Industrial control kit"
+        },
+        {
+          "id": "CTRL",
+          "description": "Qualified controller"
+        },
+        {
+          "id": "SENSOR",
+          "description": "Compatible sensor"
+        }
+      ],
+      "bom": {
+        "root": "KIT",
+        "qty": "4",
+        "edges": [
+          {
+            "parent": "KIT",
+            "child": "CTRL",
+            "coefficient": "1",
+            "scrap": "0",
+            "scrap_mode": "loss"
+          },
+          {
+            "parent": "KIT",
+            "child": "SENSOR",
+            "coefficient": "2",
+            "scrap": "0",
+            "scrap_mode": "loss"
+          }
+        ]
+      },
+      "inventory_at_day0": {
+        "CTRL": "3",
+        "SENSOR": "8"
+      },
+      "receipts_baseline": [
+        {
+          "id": "REC-4",
+          "material": "CTRL",
+          "qty": "1",
+          "arrival_day": 3
+        }
+      ],
+      "disruption": {
+        "id": "EV-1",
+        "known_day": 0,
+        "receipt_id": "REC-4",
+        "original_arrival_day": 3,
+        "revised_arrival_day": 8,
+        "qty": "1",
+        "cause": "transport_delay"
+      },
+      "projects": [
+        {
+          "id": "P-A",
+          "kits": "2",
+          "tier": 1,
+          "base_margin": "100",
+          "due_finish_day": 6,
+          "daily_penalty": "0"
+        },
+        {
+          "id": "P-B",
+          "kits": "1",
+          "tier": 2,
+          "base_margin": "90",
+          "due_finish_day": 6,
+          "daily_penalty": "0"
+        },
+        {
+          "id": "P-C",
+          "kits": "1",
+          "tier": 2,
+          "base_margin": "60",
+          "due_finish_day": 6,
+          "daily_penalty": "40"
+        }
+      ],
+      "resource_contract": {
+        "assembly_kit_capacity_per_day": "4",
+        "test_kit_capacity_per_day": "4",
+        "installation_kit_capacity_per_day": "4",
+        "available_days": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "stage_duration_days": 1,
+        "no_setup": "All kits use the same qualified configuration.",
+        "other_demand": "none"
+      },
+      "nonmaterial_prerequisites": [
+        {
+          "id": "DOC",
+          "description": "Approved technical documentation",
+          "ready_day": 2
+        },
+        {
+          "id": "LIC",
+          "description": "Configuration and licence entitlement",
+          "ready_day": 0,
+          "valid_through_day": 14
+        },
+        {
+          "id": "SITE",
+          "description": "Customer access and installation release",
+          "ready_day": 5,
+          "valid_through_day": 12
+        }
+      ],
+      "execution_contract": {
+        "earliest_assembly_start_day": 3,
+        "stages": [
+          "ASSEMBLY",
+          "TEST",
+          "INSTALL"
+        ],
+        "all_projects_eventually_delivered": true,
+        "revenue_loss_on_delay": false,
+        "penalty_basis": "Per calendar-model workday after complete installation, no cap. No penalty for partial delivery of P-C because it is one indivisible kit.",
+        "base_margin_scope": "Total per project, excluding incremental recovery cost and penalty; amounts are not per unit."
+      },
+      "qualified_recovery_options": [
+        {
+          "id": "AIR",
+          "material": "CTRL",
+          "qty": "1",
+          "arrival_day": 5,
+          "additional_cost": "90",
+          "available_capacity": "1",
+          "qualified": true
+        },
+        {
+          "id": "SECOND",
+          "material": "CTRL",
+          "qty": "1",
+          "arrival_day": 3,
+          "additional_cost": "150",
+          "available_capacity": "1",
+          "qualified": true
+        }
+      ],
+      "reference_bindings": {
+        "bom_case": "REF-042",
+        "allocation_case": "REF-043",
+        "baseline_project_case": "REF-017",
+        "disrupted_project_case": "REF-044",
+        "recovery_case": "REF-045"
+      },
+      "frozen_method_inputs": {
+        "allocation": {
+          "supply": {
+            "CTRL": "3",
+            "SENSOR": "8"
+          },
+          "orders": [
+            {
+              "id": "P-A",
+              "tier": 1,
+              "requirements": {
+                "CTRL": "2",
+                "SENSOR": "4"
+              },
+              "margin": "100",
+              "mandatory": false
+            },
+            {
+              "id": "P-B",
+              "tier": 2,
+              "requirements": {
+                "CTRL": "1",
+                "SENSOR": "2"
+              },
+              "margin": "90",
+              "mandatory": false
+            },
+            {
+              "id": "P-C",
+              "tier": 2,
+              "requirements": {
+                "CTRL": "1",
+                "SENSOR": "2"
+              },
+              "margin": "60",
+              "mandatory": false
+            }
+          ]
+        },
+        "baseline_project": {
+          "jobs": [
+            {
+              "id": "MATERIAL",
+              "duration": 3,
+              "predecessors": []
+            },
+            {
+              "id": "DOC",
+              "duration": 2,
+              "predecessors": []
+            },
+            {
+              "id": "ASSEMBLY",
+              "duration": 1,
+              "predecessors": [
+                "MATERIAL",
+                "DOC"
+              ]
+            },
+            {
+              "id": "TEST",
+              "duration": 1,
+              "predecessors": [
+                "ASSEMBLY"
+              ]
+            },
+            {
+              "id": "INSTALL",
+              "duration": 1,
+              "predecessors": [
+                "TEST"
+              ]
+            }
+          ]
+        },
+        "disrupted_project": {
+          "jobs": [
+            {
+              "id": "MATERIAL",
+              "duration": 8,
+              "predecessors": []
+            },
+            {
+              "id": "DOC",
+              "duration": 2,
+              "predecessors": []
+            },
+            {
+              "id": "ASSEMBLY",
+              "duration": 1,
+              "predecessors": [
+                "MATERIAL",
+                "DOC"
+              ]
+            },
+            {
+              "id": "TEST",
+              "duration": 1,
+              "predecessors": [
+                "ASSEMBLY"
+              ]
+            },
+            {
+              "id": "INSTALL",
+              "duration": 1,
+              "predecessors": [
+                "TEST"
+              ]
+            }
+          ]
+        },
+        "recovery": {
+          "delay_days": 5,
+          "daily_penalty": "40",
+          "penalty_cap": null,
+          "options": [
+            {
+              "id": "AIR",
+              "saved_days": 3,
+              "additional_cost": "90"
+            },
+            {
+              "id": "SECOND",
+              "saved_days": 5,
+              "additional_cost": "150"
+            }
+          ]
+        }
+      },
+      "visibility": {
+        "input_role": "decision-time observable snapshot",
+        "oracle_truth_file": "oracle_truth.json",
+        "rule": "oracle truth is not supplied to a product computation or estimation step"
+      }
+    },
+    "disruption": {
+      "id": "EV-1",
+      "known_day": 0,
+      "receipt_id": "REC-4",
+      "original_arrival_day": 3,
+      "revised_arrival_day": 8,
+      "qty": "1",
+      "cause": "transport_delay"
+    }
+  },
+  "resilience.time_survival": {
+    "demand": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "receipts": [
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
+    "opening": 0,
+    "threshold": 1,
+    "sustain_periods": 2
+  },
+  "resilience.recovery_plan": {
+    "world": {
+      "schema_version": 1,
+      "world_id": "W00_CUSTOMER_SOLUTION",
+      "status": "GENERATED_FIXTURE",
+      "synthetic": true,
+      "currency": "EUR",
+      "quantity_uom": "PCS",
+      "time_basis": {
+        "origin": "DAY_0",
+        "days": "integer working-day indices; every modeled day is a workday",
+        "intervals": "half-open [start,finish)",
+        "horizon_day": 14
+      },
+      "materials": [
+        {
+          "id": "KIT",
+          "description": "Industrial control kit"
+        },
+        {
+          "id": "CTRL",
+          "description": "Qualified controller"
+        },
+        {
+          "id": "SENSOR",
+          "description": "Compatible sensor"
+        }
+      ],
+      "bom": {
+        "root": "KIT",
+        "qty": "4",
+        "edges": [
+          {
+            "parent": "KIT",
+            "child": "CTRL",
+            "coefficient": "1",
+            "scrap": "0",
+            "scrap_mode": "loss"
+          },
+          {
+            "parent": "KIT",
+            "child": "SENSOR",
+            "coefficient": "2",
+            "scrap": "0",
+            "scrap_mode": "loss"
+          }
+        ]
+      },
+      "inventory_at_day0": {
+        "CTRL": "3",
+        "SENSOR": "8"
+      },
+      "receipts_baseline": [
+        {
+          "id": "REC-4",
+          "material": "CTRL",
+          "qty": "1",
+          "arrival_day": 3
+        }
+      ],
+      "disruption": {
+        "id": "EV-1",
+        "known_day": 0,
+        "receipt_id": "REC-4",
+        "original_arrival_day": 3,
+        "revised_arrival_day": 8,
+        "qty": "1",
+        "cause": "transport_delay"
+      },
+      "projects": [
+        {
+          "id": "P-A",
+          "kits": "2",
+          "tier": 1,
+          "base_margin": "100",
+          "due_finish_day": 6,
+          "daily_penalty": "0"
+        },
+        {
+          "id": "P-B",
+          "kits": "1",
+          "tier": 2,
+          "base_margin": "90",
+          "due_finish_day": 6,
+          "daily_penalty": "0"
+        },
+        {
+          "id": "P-C",
+          "kits": "1",
+          "tier": 2,
+          "base_margin": "60",
+          "due_finish_day": 6,
+          "daily_penalty": "40"
+        }
+      ],
+      "resource_contract": {
+        "assembly_kit_capacity_per_day": "4",
+        "test_kit_capacity_per_day": "4",
+        "installation_kit_capacity_per_day": "4",
+        "available_days": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "stage_duration_days": 1,
+        "no_setup": "All kits use the same qualified configuration.",
+        "other_demand": "none"
+      },
+      "nonmaterial_prerequisites": [
+        {
+          "id": "DOC",
+          "description": "Approved technical documentation",
+          "ready_day": 2
+        },
+        {
+          "id": "LIC",
+          "description": "Configuration and licence entitlement",
+          "ready_day": 0,
+          "valid_through_day": 14
+        },
+        {
+          "id": "SITE",
+          "description": "Customer access and installation release",
+          "ready_day": 5,
+          "valid_through_day": 12
+        }
+      ],
+      "execution_contract": {
+        "earliest_assembly_start_day": 3,
+        "stages": [
+          "ASSEMBLY",
+          "TEST",
+          "INSTALL"
+        ],
+        "all_projects_eventually_delivered": true,
+        "revenue_loss_on_delay": false,
+        "penalty_basis": "Per calendar-model workday after complete installation, no cap. No penalty for partial delivery of P-C because it is one indivisible kit.",
+        "base_margin_scope": "Total per project, excluding incremental recovery cost and penalty; amounts are not per unit."
+      },
+      "qualified_recovery_options": [
+        {
+          "id": "AIR",
+          "material": "CTRL",
+          "qty": "1",
+          "arrival_day": 5,
+          "additional_cost": "90",
+          "available_capacity": "1",
+          "qualified": true
+        },
+        {
+          "id": "SECOND",
+          "material": "CTRL",
+          "qty": "1",
+          "arrival_day": 3,
+          "additional_cost": "150",
+          "available_capacity": "1",
+          "qualified": true
+        }
+      ],
+      "reference_bindings": {
+        "bom_case": "REF-042",
+        "allocation_case": "REF-043",
+        "baseline_project_case": "REF-017",
+        "disrupted_project_case": "REF-044",
+        "recovery_case": "REF-045"
+      },
+      "frozen_method_inputs": {
+        "allocation": {
+          "supply": {
+            "CTRL": "3",
+            "SENSOR": "8"
+          },
+          "orders": [
+            {
+              "id": "P-A",
+              "tier": 1,
+              "requirements": {
+                "CTRL": "2",
+                "SENSOR": "4"
+              },
+              "margin": "100",
+              "mandatory": false
+            },
+            {
+              "id": "P-B",
+              "tier": 2,
+              "requirements": {
+                "CTRL": "1",
+                "SENSOR": "2"
+              },
+              "margin": "90",
+              "mandatory": false
+            },
+            {
+              "id": "P-C",
+              "tier": 2,
+              "requirements": {
+                "CTRL": "1",
+                "SENSOR": "2"
+              },
+              "margin": "60",
+              "mandatory": false
+            }
+          ]
+        },
+        "baseline_project": {
+          "jobs": [
+            {
+              "id": "MATERIAL",
+              "duration": 3,
+              "predecessors": []
+            },
+            {
+              "id": "DOC",
+              "duration": 2,
+              "predecessors": []
+            },
+            {
+              "id": "ASSEMBLY",
+              "duration": 1,
+              "predecessors": [
+                "MATERIAL",
+                "DOC"
+              ]
+            },
+            {
+              "id": "TEST",
+              "duration": 1,
+              "predecessors": [
+                "ASSEMBLY"
+              ]
+            },
+            {
+              "id": "INSTALL",
+              "duration": 1,
+              "predecessors": [
+                "TEST"
+              ]
+            }
+          ]
+        },
+        "disrupted_project": {
+          "jobs": [
+            {
+              "id": "MATERIAL",
+              "duration": 8,
+              "predecessors": []
+            },
+            {
+              "id": "DOC",
+              "duration": 2,
+              "predecessors": []
+            },
+            {
+              "id": "ASSEMBLY",
+              "duration": 1,
+              "predecessors": [
+                "MATERIAL",
+                "DOC"
+              ]
+            },
+            {
+              "id": "TEST",
+              "duration": 1,
+              "predecessors": [
+                "ASSEMBLY"
+              ]
+            },
+            {
+              "id": "INSTALL",
+              "duration": 1,
+              "predecessors": [
+                "TEST"
+              ]
+            }
+          ]
+        },
+        "recovery": {
+          "delay_days": 5,
+          "daily_penalty": "40",
+          "penalty_cap": null,
+          "options": [
+            {
+              "id": "AIR",
+              "saved_days": 3,
+              "additional_cost": "90"
+            },
+            {
+              "id": "SECOND",
+              "saved_days": 5,
+              "additional_cost": "150"
+            }
+          ]
+        }
+      },
+      "visibility": {
+        "input_role": "decision-time observable snapshot",
+        "oracle_truth_file": "oracle_truth.json",
+        "rule": "oracle truth is not supplied to a product computation or estimation step"
+      }
+    }
+  },
+  "resilience.criticality": {
+    "supply": {
+      "C": 2,
+      "S": 1
+    },
+    "orders": [
+      {
+        "id": "A",
+        "tier": 1,
+        "margin": 30,
+        "requirements": {
+          "C": 1,
+          "S": 1
+        },
+        "mandatory": false
+      },
+      {
+        "id": "B",
+        "tier": 2,
+        "margin": 20,
+        "requirements": {
+          "C": 1
+        },
+        "mandatory": false
+      }
+    ],
+    "failures": [
+      {
+        "id": "F",
+        "capacity_losses": {
+          "C": 1,
+          "S": 1
+        }
+      }
+    ]
+  },
+  "scenarios.evaluate": {
+    "plans": {
+      "A": {
+        "S": 1,
+        "T": 9
+      },
+      "B": {
+        "S": 7,
+        "T": 3
+      }
+    },
+    "probabilities": {
+      "S": "0.5",
+      "T": "0.5"
+    },
+    "baseline": "A"
+  },
+  "scenarios.robust_budget": {
+    "nominal": 5,
+    "deviations": {
+      "A": 2,
+      "B": 5,
+      "C": 1
+    },
+    "gamma": "1.5",
+    "capacity": 10
+  },
+  "scenarios.stochastic_plan": {
+    "first_stage": [
+      {
+        "id": "P",
+        "cost": 1,
+        "recourse": {
+          "S": {
+            "A": 1,
+            "B": 10
+          },
+          "T": {
+            "A": 7,
+            "B": 2
+          }
+        }
+      }
+    ],
+    "probabilities": {
+      "S": "0.5",
+      "T": "0.5"
+    },
+    "information_sets": {
+      "S": "G",
+      "T": "G"
+    }
+  },
+  "scenarios.cvar": {
+    "alpha": "0.9",
+    "losses": [
+      {
+        "loss": "0",
+        "prob": "0.8"
+      },
+      {
+        "loss": "100",
+        "prob": "0.15"
+      },
+      {
+        "loss": "300",
+        "prob": "0.05"
+      }
+    ]
+  },
+  "scenarios.pareto": {
+    "candidates": [
+      {
+        "id": "A",
+        "feasible": true,
+        "objectives": {
+          "cost": 1,
+          "service": 3
+        }
+      },
+      {
+        "id": "B",
+        "feasible": true,
+        "objectives": {
+          "cost": 1,
+          "service": 2
+        }
+      },
+      {
+        "id": "C",
+        "feasible": true,
+        "objectives": {
+          "cost": 2,
+          "service": 5
+        }
+      },
+      {
+        "id": "D",
+        "feasible": false,
+        "objectives": {
+          "cost": 0,
+          "service": 10
+        }
+      }
+    ],
+    "directions": {
+      "cost": "min",
+      "service": "max"
+    }
+  },
+  "scenarios.information_value": {
+    "plans": {
+      "A": {
+        "S": 1,
+        "T": 9
+      },
+      "B": {
+        "S": 7,
+        "T": 3
+      }
+    },
+    "probabilities": {
+      "S": "0.5",
+      "T": "0.5"
+    },
+    "likelihoods": {
+      "S": {
+        "L": 1
+      },
+      "T": {
+        "H": 1
+      }
+    },
+    "information_cost": "0.5"
+  },
+  "service.repair_availability": {
+    "mtbf_hours": "90",
+    "mttr_hours": "10",
+    "model": "alternating_renewal"
+  },
+  "service.spares": {
+    "failures": [
+      2,
+      0,
+      1,
+      0
+    ],
+    "initial_spares": 1,
+    "repair_capacity": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "repair_days": 2
+  },
+  "service.dispatch": {
+    "jobs": [
+      {
+        "id": "J",
+        "location": "X",
+        "earliest": 1,
+        "latest": 3,
+        "sla_finish": 4,
+        "duration": 2,
+        "skills": [
+          "controls"
+        ],
+        "spares_required": {
+          "C": 2
+        }
+      }
+    ],
+    "teams": [
+      {
+        "id": "T",
+        "depot": "D",
+        "shift_start": 0,
+        "shift_end": 5,
+        "skills": [
+          "controls"
+        ],
+        "spares": {
+          "C": 2
+        }
+      }
+    ],
+    "travel_time": {
+      "D": {
+        "X": 1,
+        "D": 0
+      },
+      "X": {
+        "D": 1,
+        "X": 0
+      }
+    },
+    "distance": {
+      "D": {
+        "X": 1,
+        "D": 0
+      },
+      "X": {
+        "D": 1,
+        "X": 0
+      }
+    }
+  },
+  "service.return_disposition": {
+    "items": [
+      {
+        "id": "C1",
+        "qty": 4,
+        "owner_ok": true,
+        "condition_known": true
+      },
+      {
+        "id": "C2",
+        "qty": 1,
+        "owner_ok": null,
+        "condition_known": true
+      }
+    ],
+    "options": [
+      {
+        "id": "R",
+        "item": "C1",
+        "disposition": "repair",
+        "capacity": 4,
+        "qualified": true,
+        "yield": "0.5",
+        "unit_value": 6,
+        "unit_cost": 1
+      }
+    ]
+  },
+  "service.last_time_buy": {
+    "scenarios": [
+      {
+        "id": "S",
+        "weight": 1,
+        "demand": [
+          0,
+          3
+        ],
+        "returns": [
+          0,
+          1
+        ]
+      }
+    ],
+    "opening_stock": 0,
+    "quantities": [
+      0,
+      1,
+      2
+    ],
+    "unit_cost": 3,
+    "shortage_cost": 5,
+    "holding_cost": 0,
+    "salvage_value": 0
+  },
+  "service.trace_recall": {
+    "events": [
+      {
+        "id": "A",
+        "day": 1,
+        "known_day": 1,
+        "inputs": [
+          "L"
+        ],
+        "outputs": [
+          "M"
+        ],
+        "assets": [],
+        "complete": true
+      },
+      {
+        "id": "B",
+        "day": 2,
+        "known_day": 2,
+        "inputs": [
+          "M"
+        ],
+        "outputs": [],
+        "assets": [
+          "DEVICE"
+        ],
+        "complete": false
+      },
+      {
+        "id": "C",
+        "day": 2,
+        "known_day": 4,
+        "inputs": [
+          "M"
+        ],
+        "outputs": [
+          "N"
+        ],
+        "assets": [],
+        "complete": true
+      }
+    ],
+    "affected": [
+      "L"
+    ],
+    "as_of": 3,
+    "known_at": 3
+  },
+  "emissions.transport": {
+    "qty": "100",
+    "unit_mass_kg": "2",
+    "distance_km": "1000",
+    "factor_kg_co2e_per_tkm": "0.05",
+    "factor_id": "SYNTHETIC-EF-01"
+  },
+  "emissions.product_footprint": {
+    "activities": [
+      {
+        "id": "A",
+        "segment": "fabrication",
+        "activity": 4,
+        "factor": "1.5",
+        "allocation": "0.5"
+      },
+      {
+        "id": "B",
+        "segment": "transport",
+        "activity": 2,
+        "factor": 3,
+        "allocation": 1
+      }
+    ],
+    "required_segments": [
+      "fabrication",
+      "transport"
+    ],
+    "functional_units": 3
+  },
+  "emissions.scope_allocate": {
+    "activities": [
+      {
+        "id": "F",
+        "kind": "fuel",
+        "kg_co2e": 4
+      },
+      {
+        "id": "E",
+        "kind": "electricity",
+        "kg_co2e": 7
+      },
+      {
+        "id": "G",
+        "kind": "fuel",
+        "kg_co2e": 1
+      }
+    ],
+    "rules": {
+      "fuel": "scope1",
+      "electricity": "scope2"
+    }
+  },
+  "emissions.scenario_compare": {
+    "plans": [
+      {
+        "id": "BASE",
+        "functional_unit": "kit",
+        "complete": true,
+        "kg_co2e": 3000,
+        "cost": 100,
+        "actual_carbon_cost_included": 0
+      },
+      {
+        "id": "LOW",
+        "functional_unit": "kit",
+        "complete": true,
+        "kg_co2e": 1000,
+        "cost": 120,
+        "actual_carbon_cost_included": 0
+      }
+    ],
+    "baseline": "BASE",
+    "shadow_price_per_tonne": 30
+  },
+  "emissions.transport_chain": {
+    "elements": [
+      {
+        "id": "TRUCK",
+        "activity_id": "ACT-TRUCK",
+        "kind": "vehicle",
+        "factor_id": "SYNTHETIC-TRUCK",
+        "unit": "L",
+        "factor_unit": "L",
+        "wtt_factor": "0.4",
+        "ttw_factor": "2.6",
+        "loaded_km": 40,
+        "empty_km": 20,
+        "loaded_energy_per_km": "0.5",
+        "empty_energy_per_km": "0.25",
+        "shipment_tkm": 6,
+        "total_tkm": 10
+      },
+      {
+        "id": "HUB",
+        "activity_id": "ACT-HUB",
+        "kind": "hub",
+        "factor_id": "SYNTHETIC-HUB",
+        "unit": "KWH",
+        "factor_unit": "KWH",
+        "wtt_factor": "0.1",
+        "ttw_factor": "0.2",
+        "energy": 60,
+        "shipment_t": 2,
+        "total_t": 6
+      },
+      {
+        "id": "RAIL",
+        "activity_id": "ACT-RAIL",
+        "kind": "intensity",
+        "factor_id": "SYNTHETIC-RAIL",
+        "unit": "TKM",
+        "factor_unit": "TKM",
+        "wtt_factor": "0.2",
+        "ttw_factor": "0.8",
+        "shipment_tkm": 12
+      }
+    ]
+  },
+  "trade.evaluate_rules": {
+    "profile": "SYNTHETIC_TRADE_1",
+    "sanction_hit": false,
+    "classification_known": true,
+    "license_required": false,
+    "license_valid": null
+  },
+  "trade.customs_cost": {
+    "transaction": {
+      "jurisdiction": "EXAMPLE",
+      "customs_value": 100,
+      "quantity": 3,
+      "unit": "PCS"
+    },
+    "profile": {
+      "id": "SYNTHETIC-DEMO",
+      "version": "1",
+      "source": "Synthetic independent lesson fixture",
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "known_from": "2026-01-01",
+      "known_to": null,
+      "scope": {
+        "jurisdiction": "EXAMPLE"
+      },
+      "ad_valorem": "0.1",
+      "specific_per_unit": 2,
+      "unit": "PCS",
+      "max_duty": 15
+    },
+    "as_of": "2026-03-01",
+    "known_at": "2026-03-01"
+  },
+  "trade.origin": {
+    "transaction": {
+      "jurisdiction": "EXAMPLE",
+      "ex_works_price": 20,
+      "nonorigin_value": 5
+    },
+    "profile": {
+      "id": "SYNTHETIC-DEMO",
+      "version": "1",
+      "source": "Synthetic independent lesson fixture",
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "known_from": "2026-01-01",
+      "known_to": null,
+      "scope": {
+        "jurisdiction": "EXAMPLE"
+      },
+      "kind": "max_nonorigin_share",
+      "limit": "0.25"
+    },
+    "as_of": "2026-03-01",
+    "known_at": "2026-03-01"
+  },
+  "trade.cbam": {
+    "quantity": "8",
+    "specific_emissions": "2.5",
+    "free_allocation": "4",
+    "annual_reference_price": "60",
+    "in_scope": true,
+    "evidence_complete": true,
+    "import_year": 2026,
+    "known_at": "2026-12-07",
+    "cash_price": "72",
+    "unit": "T",
+    "credits": [
+      {
+        "id": "C",
+        "scope": "total",
+        "mode": "actual",
+        "price": "15"
+      }
+    ]
+  },
+  "trade.due_diligence": {
+    "transaction": {
+      "jurisdiction": "EXAMPLE",
+      "records": {
+        "audit": false,
+        "certificate": null
+      }
+    },
+    "profile": {
+      "id": "SYNTHETIC-DEMO",
+      "version": "1",
+      "source": "Synthetic independent lesson fixture",
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "known_from": "2026-01-01",
+      "known_to": null,
+      "scope": {
+        "jurisdiction": "EXAMPLE"
+      },
+      "kind": "records",
+      "required_records": [
+        "audit",
+        "certificate"
+      ]
+    },
+    "as_of": "2026-03-01",
+    "known_at": "2026-03-01"
+  },
+  "trade.product_restrictions": {
+    "transaction": {
+      "jurisdiction": "EXAMPLE",
+      "substance": "X",
+      "substance_mass": 1,
+      "basis_mass": 1000,
+      "reference_basis": "homogeneous_material",
+      "exemption": false
+    },
+    "profile": {
+      "id": "SYNTHETIC-DEMO",
+      "version": "1",
+      "source": "Synthetic independent lesson fixture",
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "known_from": "2026-01-01",
+      "known_to": null,
+      "scope": {
+        "jurisdiction": "EXAMPLE"
+      },
+      "kind": "material_limit",
+      "reference_basis": "homogeneous_material",
+      "substance": "X",
+      "limit_fraction": "0.001"
+    },
+    "as_of": "2026-03-01",
+    "known_at": "2026-03-01"
+  },
+  "trade.cbam_free_allocation": {
+    "transaction": {
+      "import_year": 2026,
+      "quantity": "10",
+      "unit": "T",
+      "good": {
+        "id": "LOT-1",
+        "commodity_code": "25232900",
+        "mode": "default",
+        "known_from": "2026-09-10",
+        "verified": true,
+        "country_table": "Albania"
+      }
+    },
+    "known_at": "2026-12-07"
+  },
+  "trade.eudr": {
+    "as_of": "2026-12-30",
+    "known_at": "2026-12-07",
+    "transaction": {
+      "id": "LOT-1",
+      "role": "operator",
+      "annex_in_scope": true,
+      "annex_applies_from": "2026-09-18",
+      "commodity": "rubber",
+      "eutr_annex": false,
+      "produced_from": "2026-03-01",
+      "qualifies_small_at_2024_cutoff": false,
+      "special_primary": false,
+      "facts": {
+        "annex_classification": {
+          "id": "LOT-annex_classification",
+          "known_from": "2026-11-01",
+          "valid_from": "2026-06-01",
+          "value": true
+        },
+        "lot_trace_complete": {
+          "id": "LOT-lot_trace_complete",
+          "known_from": "2026-11-01",
+          "valid_from": "2026-06-01",
+          "value": true
+        },
+        "article9_information": {
+          "id": "LOT-article9_information",
+          "known_from": "2026-11-01",
+          "valid_from": "2026-06-01",
+          "value": true
+        },
+        "negligible_residual_risk": {
+          "id": "LOT-negligible_residual_risk",
+          "known_from": "2026-11-01",
+          "valid_from": "2026-06-01",
+          "value": true
+        },
+        "due_diligence_completed": {
+          "id": "LOT-due_diligence_completed",
+          "known_from": "2026-11-01",
+          "valid_from": "2026-06-01",
+          "value": true
+        },
+        "statement_submitted_before_placement": {
+          "id": "LOT-statement_submitted_before_placement",
+          "known_from": "2026-11-01",
+          "valid_from": "2026-06-01",
+          "value": true
+        }
+      },
+      "required_plot_ids": [
+        "P"
+      ],
+      "plots": [
+        {
+          "id": "P",
+          "known_from": "2026-01-01",
+          "country": "BR",
+          "geometry": "Point",
+          "area_ha": "4",
+          "coordinates": [
+            [
+              "0.000000",
+              "0.000000"
+            ]
+          ],
+          "facts": {
+            "deforestation_free_after_2020": {
+              "id": "P-deforestation_free_after_2020",
+              "known_from": "2026-11-01",
+              "valid_from": "2026-06-01",
+              "value": true
+            },
+            "legal_production": {
+              "id": "P-legal_production",
+              "known_from": "2026-11-01",
+              "valid_from": "2026-06-01",
+              "value": true
+            },
+            "geolocation_verified": {
+              "id": "P-geolocation_verified",
+              "known_from": "2026-11-01",
+              "valid_from": "2026-06-01",
+              "value": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "trade.cbam_scope": {
+    "entries": [
+      {
+        "id": "TARGET",
+        "importer": "A",
+        "sector": "iron_steel",
+        "qty": "12.5",
+        "unit": "T",
+        "import_date": "2026-03-01",
+        "known_from": "2026-03-01"
+      },
+      {
+        "id": "AL",
+        "importer": "A",
+        "sector": "aluminium",
+        "qty": "37.5",
+        "unit": "T",
+        "import_date": "2026-03-01",
+        "known_from": "2026-03-01"
+      },
+      {
+        "id": "GRID",
+        "importer": "A",
+        "sector": "electricity",
+        "qty": 100,
+        "unit": "MWH",
+        "import_date": "2026-03-01",
+        "known_from": "2026-03-01"
+      },
+      {
+        "id": "H2",
+        "importer": "A",
+        "sector": "hydrogen",
+        "qty": 200,
+        "unit": "T",
+        "import_date": "2026-03-01",
+        "known_from": "2026-03-01"
+      },
+      {
+        "id": "OTHER",
+        "importer": "B",
+        "sector": "cement",
+        "qty": 400,
+        "unit": "T",
+        "import_date": "2026-03-01",
+        "known_from": "2026-03-01"
+      },
+      {
+        "id": "OLD",
+        "importer": "A",
+        "sector": "cement",
+        "qty": 400,
+        "unit": "T",
+        "import_date": "2025-12-30",
+        "known_from": "2025-12-30"
+      }
+    ],
+    "transaction_id": "GRID",
+    "importer": "A",
+    "annual_complete": true,
+    "import_year": 2026,
+    "known_at": "2026-12-31"
+  },
+  "trade.cbam_default": {
+    "country_table": "Albania",
+    "commodity_code": "25232900",
+    "import_year": 2026,
+    "known_at": "2026-12-07"
+  },
+  "trade.cbam_certificate_price": {
+    "import_date": "2026-08-03",
+    "known_at": "2026-12-07"
+  }
+}

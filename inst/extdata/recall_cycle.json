@@ -1,0 +1,230 @@
+{
+  "events": [
+    {
+      "id": "install",
+      "day": 0,
+      "known_day": 0,
+      "inputs": [
+        "X"
+      ],
+      "outputs": [],
+      "assets": [
+        "A"
+      ],
+      "complete": true
+    }
+  ],
+  "affected": [
+    "X"
+  ],
+  "as_of": 5,
+  "known_at": 5,
+  "asset_lots": {
+    "A": "X",
+    "B": "Y"
+  },
+  "items": [
+    {
+      "id": "X",
+      "qty": 1,
+      "owner_ok": true,
+      "condition_known": true,
+      "hazardous": false,
+      "blocked": false
+    },
+    {
+      "id": "Y",
+      "qty": 1,
+      "owner_ok": true,
+      "condition_known": true,
+      "hazardous": false,
+      "blocked": false
+    }
+  ],
+  "options": [
+    {
+      "id": "repair",
+      "item": "X",
+      "disposition": "repair",
+      "capacity": 1,
+      "qualified": true,
+      "unit_value": 0,
+      "unit_cost": 0,
+      "yield": 1
+    },
+    {
+      "id": "scrap",
+      "item": "Y",
+      "disposition": "scrap",
+      "capacity": 1,
+      "qualified": true,
+      "unit_value": 0,
+      "unit_cost": 0,
+      "yield": 1
+    }
+  ],
+  "asset_jobs": {
+    "A": {
+      "id": "JA",
+      "location": "SITE",
+      "earliest": 0,
+      "latest": 0,
+      "sla_finish": 1,
+      "duration": 1,
+      "skills": [
+        "electrician"
+      ],
+      "spares_required": {
+        "CTRL": 1
+      }
+    },
+    "B": {
+      "id": "JB",
+      "location": "SITE",
+      "earliest": 2,
+      "latest": 2,
+      "sla_finish": 3,
+      "duration": 1,
+      "skills": [
+        "electrician"
+      ],
+      "spares_required": {
+        "CTRL": 1
+      }
+    }
+  },
+  "teams": [
+    {
+      "id": "TECH",
+      "depot": "BASE",
+      "shift_start": 0,
+      "shift_end": 7,
+      "skills": [
+        "electrician"
+      ],
+      "spares": {
+        "CTRL": 2
+      }
+    }
+  ],
+  "travel_time": {
+    "SITE": {
+      "SITE": 0,
+      "BASE": 0
+    },
+    "BASE": {
+      "SITE": 0,
+      "BASE": 0
+    }
+  },
+  "distance": {
+    "SITE": {
+      "SITE": 0,
+      "BASE": 0
+    },
+    "BASE": {
+      "SITE": 0,
+      "BASE": 0
+    }
+  },
+  "restoration": {
+    "population_complete": true,
+    "initial_cash": "15",
+    "currency": "EUR",
+    "horizon_day": 7,
+    "units": {
+      "A": {
+        "material": "CTRL",
+        "item": "X",
+        "access": true,
+        "return_lag": 1,
+        "repair_lag": 1,
+        "release_lag": 2,
+        "release_qualified": true
+      },
+      "B": {
+        "material": "CTRL",
+        "item": "Y",
+        "access": true,
+        "return_lag": 1,
+        "repair_lag": 1,
+        "release_lag": 1,
+        "release_qualified": true,
+        "new_receipt_lag": 2,
+        "new_receipt_qualified": true
+      }
+    },
+    "effects": {
+      "exchange": {
+        "unit_cost": "10",
+        "kg_co2e": "4",
+        "payment_lag": 0
+      },
+      "returned": {
+        "unit_cost": "3",
+        "kg_co2e": "1",
+        "payment_lag": 1
+      },
+      "repair": {
+        "unit_cost": "7",
+        "kg_co2e": "2",
+        "payment_lag": 2
+      },
+      "release": {
+        "unit_cost": "1",
+        "kg_co2e": "0.5",
+        "payment_lag": 1
+      },
+      "scrap": {
+        "unit_cost": "2",
+        "kg_co2e": "1",
+        "payment_lag": 0
+      },
+      "new_receipt": {
+        "unit_cost": "12",
+        "kg_co2e": "5",
+        "payment_lag": 1
+      }
+    },
+    "observations": [
+      {
+        "id": "O1",
+        "asset": "A",
+        "kind": "exchange",
+        "day": 1,
+        "known_day": 1
+      },
+      {
+        "id": "O2",
+        "asset": "A",
+        "kind": "returned",
+        "day": 2,
+        "known_day": 2
+      },
+      {
+        "id": "O3",
+        "asset": "A",
+        "kind": "repair",
+        "day": 3,
+        "known_day": 3
+      },
+      {
+        "id": "O4",
+        "asset": "A",
+        "kind": "release",
+        "day": 4,
+        "known_day": 6,
+        "qualified": true
+      },
+      {
+        "id": "P1",
+        "asset": "A",
+        "kind": "payment",
+        "day": 2,
+        "known_day": 3,
+        "for_event": "O1",
+        "amount": "10"
+      }
+    ]
+  }
+}

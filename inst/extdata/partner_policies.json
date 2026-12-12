@@ -1,0 +1,95 @@
+{
+  "policy_comparison": {
+    "nodes": [
+      {
+        "id": "D",
+        "primary_lane": "buy",
+        "annual_demand": 1,
+        "max_order": 2,
+        "protection_distribution": [
+          {
+            "qty": 0,
+            "prob": "1"
+          }
+        ],
+        "service_probability": "1",
+        "holding_cost": 1
+      },
+      {
+        "id": "R",
+        "primary_lane": "ship",
+        "annual_demand": 1,
+        "max_order": 2,
+        "protection_distribution": [
+          {
+            "qty": 0,
+            "prob": "1"
+          }
+        ],
+        "service_probability": "1",
+        "holding_cost": 1
+      }
+    ],
+    "suppliers": [
+      "S"
+    ],
+    "lanes": [
+      {
+        "id": "buy",
+        "from": "S",
+        "to": "D",
+        "lead_time": 1,
+        "capacity": [
+          0,
+          0
+        ],
+        "eligible": true,
+        "unit_cost": 10,
+        "fixed_cost": 1
+      },
+      {
+        "id": "ship",
+        "from": "D",
+        "to": "R",
+        "lead_time": 1,
+        "capacity": [
+          2,
+          2
+        ],
+        "eligible": true,
+        "unit_cost": 0,
+        "fixed_cost": 1
+      }
+    ],
+    "inventory": [
+      {
+        "id": "own",
+        "node": "D",
+        "qty": 2,
+        "disposal_right": true
+      },
+      {
+        "id": "third",
+        "node": "R",
+        "qty": 7,
+        "disposal_right": false
+      }
+    ],
+    "transit": [],
+    "demand": {
+      "D": [
+        0,
+        0
+      ],
+      "R": [
+        0,
+        2
+      ]
+    },
+    "unit_value": 10,
+    "capital_rate": "0.1",
+    "periods_per_year": 1,
+    "shortage_cost": 20,
+    "terminal_value": 10
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "facts": {
+    "firmware": true,
+    "license": true,
+    "bench_test": [
+      {
+        "valid_from": 0,
+        "known_from": 2,
+        "value": true
+      }
+    ]
+  },
+  "as_of": 3,
+  "engineering": {
+    "known_at": 3,
+    "parts": [
+      {
+        "id": "motor-I",
+        "material": "motor",
+        "revision": "I",
+        "functions": [
+          "drive"
+        ],
+        "unit_cost": 10
+      },
+      {
+        "id": "motor-II",
+        "material": "motor",
+        "revision": "II",
+        "functions": [
+          "drive"
+        ],
+        "unit_cost": 3
+      },
+      {
+        "id": "control-I",
+        "material": "control",
+        "revision": "I",
+        "functions": [
+          "control"
+        ],
+        "unit_cost": 5
+      },
+      {
+        "id": "control-II",
+        "material": "control",
+        "revision": "II",
+        "functions": [
+          "control"
+        ],
+        "unit_cost": 1
+      },
+      {
+        "id": "adapter",
+        "material": "coupling",
+        "revision": "A",
+        "functions": [
+          "signal"
+        ],
+        "unit_cost": 1
+      }
+    ],
+    "base_configuration": [
+      {
+        "id": "drive",
+        "part": "motor-I",
+        "qty": 2
+      },
+      {
+        "id": "logic",
+        "part": "control-I",
+        "qty": 1
+      }
+    ],
+    "required_functions": [
+      "drive",
+      "control"
+    ],
+    "substitutions": [
+      {
+        "id": "motor-upgrade",
+        "version": "release-M2",
+        "from_part": "motor-I",
+        "to_part": "motor-II",
+        "ratio": "1.5",
+        "extras": {
+          "adapter": 1
+        },
+        "requires": [
+          "firmware",
+          "license",
+          "bench_test"
+        ],
+        "valid_from": 1,
+        "valid_to": 7,
+        "qualified": true
+      },
+      {
+        "id": "controller-upgrade",
+        "version": "release-C2",
+        "from_part": "control-I",
+        "to_part": "control-II",
+        "valid_from": 1,
+        "qualified": true
+      }
+    ],
+    "compatibility_rules": [
+      {
+        "id": "bus-conflict",
+        "parts": [
+          "motor-II",
+          "control-II"
+        ],
+        "incompatible": true
+      }
+    ]
+  }
+}

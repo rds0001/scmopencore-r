@@ -1,0 +1,42 @@
+# Evaluate a change after assembly and procurement have started
+
+## Freeze the physical and commercial snapshot
+
+Call `bom.change_impact(old_requirements, new_requirements, available, reuse_rules, execution=...)` in Python or `bom_change_impact(..., execution=...)` in R. Quantities are in the base unit of each material. Material IDs must distinguish incompatible revisions. The `available` map contains loose, qualified, uncommitted stock after all issues. The old and revised requirements are complete bills for the same project. Record already issued components in `execution.installed` when their physical position is known.
+
+Supply `as_of` (the change decision day), `need_day` and `unit_costs` for supplemental purchases. The planner evaluates both bills from the same opening situation. A residual in `to_procure` is a priced requirement. Its cash forecast assumes it is purchased and paid on `need_day`; ordering lead time and supplier confirmation require separate purchasing evidence.
+
+| Execution input | What it represents |
+|---|---|
+| `installed` | Each row has `id, material, qty` and optional `unit_sunk_cost`. A component still required in the same position can stay in place. Set `retain_approved=false` to revoke this permission for the change. Material identity and project position must be sufficiently specific for that decision. |
+| `recover_qty` on an installed row | Quantity explicitly selected for disassembly from its unretained remainder. This requires `recovery_approved=true`. `recovery_yield` defaults to one. `recovery_unit_cost` is paid per unit removed. The recovered yield enters loose stock once. The result separates retained, stranded, recovered and recovery-loss quantities. |
+| `purchase_orders` | Open lines with `id, material, qty, receipt_day, payment_day, unit_price`. Both days are at or after the decision. An optional `prepaid_per_unit` records cash paid before the decision. Outstanding payment equals the contractual unit price less that prepayment. |
+| Cancellation and returns | `cancel_until` includes the stated decision day. A cancellation can incur `cancel_fee_per_unit` and recover `cancel_refund_per_unit` of the deposit on the decision day. An explicit `return_credit_per_unit` is collected on `return_day`, defaulting to receipt day, if that day is on or before `return_until`. Returns require taking and paying for delivery. |
+| `work` and `approvals` | Each change-only work item has a unique ID, descriptive `kind`, `duration`, `predecessors` and `cost`. Optional `ready_day` and predecessor completions bound its start. `payment_day` defaults to finish. A `requires` entry names a Boolean approval. Missing approval yields CONDITIONAL, explicit refusal yields BLOCK. Work dates assume parallel capacity for independent branches. |
+| `prior_sunk_cost` and `noncash_write_down` | Additional already-incurred cost and an explicitly assessed incremental impairment. Prior sunk cost excludes installed book values and separately recorded purchase deposits. Impairment affects the economic comparison and leaves the cash curve unchanged. |
+
+For each snapshot, the planner retains installed components and applies loose stock and dated, qualified conversion rules. It assigns on-time open purchases to matching requirements first, then to directed conversions in the stated rule order. Among interchangeable purchase lines, using a line with a smaller foregone cancellation or return benefit comes first. The remaining surplus takes the cheapest available action at contractual nominal amounts. Equal surplus costs prefer cancellation, then return, then retention. `purchase_conversions` records source and delivered target quantities. `committed_surplus` remains a binding future delivery.
+
+`cash_outflows` records signed future project expenditure by day. A refund appears as a negative amount. `baseline_future_cost` and `revised_future_cost` sum the original and revised future outlays. Their difference is `incremental_cost`; `delta_cash_outflows` shows when that difference occurs. `economic_cost_delta` adds the stated noncash impairment. `sunk_cost`, `prior_purchase_payments` and the value of stranded installed material are separately identifiable.
+
+## Link the work to customer acceptance
+
+Pass the same `execution` records to W04 `assess_engineering_change`. The W04 `unit_costs` serve both scenarios. `milestone_work` maps each affected customer milestone to change-work IDs. Acceptance waits for both the original milestone prerequisites and those new jobs. `additional_work_cost` is a separate expense for work outside the listed execution tasks. Supply zero when they describe all additional work.
+
+In the executable retrofit example, a housing with a recorded cost of 40 stays installed. An old board with a recorded cost of 80 stays stranded. A standard board order was partly prepaid. Cancellation returns 20 of the deposit and costs 10. A custom plate still has to be purchased for 12. A new board costs 90 and firmware plus verification costs 12. Compared with future baseline outlays of 102, the change costs 104 in future cash, a difference of 2. An explicitly assessed impairment of 20 brings the economic change cost to 22. With additional revenue of 40, contribution increases by 18. Verification finishes on day 6, invoiced cash arrives on day 8 and peak funding is 104. See `examples/engineering_change.py` or the installed R example `engineering_change.R`.
+
+## Protect firm pegging across the entire horizon
+
+Use `bom.pegging(demands, supplies, fixed_links=...)` or `bom_pegging(..., fixed_links=...)`. Each binding row has `id, demand_id, supply_id, qty`. The planner reserves all fixed quantities before assigning remaining compatible supply FIFO to demands ordered by due day and ID. This can leave an earlier discretionary demand unmet when a later firm requirement owns the lot.
+
+Material, revision, receipt date and qualification constrain each assignment. A demand's optional `owner` and `location` further restrict its eligible lots. An absent supply qualification defaults to true; explicit unknown qualification leaves a fixed link conditional. An incompatible hard link or cumulative overdraw returns INFEASIBLE with the affected IDs. The planner returns no partial allocation for that snapshot. Successful links distinguish fixed bindings from planned matches. An optional `parent_id` on demand rows produces `demand_paths` from the root cause down to the pegged requirement. The supply and demand balances remain visible independently at each level.
+
+## Quantities for several orders and production lots
+
+Use `demands` in place of a single root and quantity in `bom.explode` or `bom_explode`. Each demand declares `id`, `root`, `qty` and optionally `batch` and `uom`. The chosen configuration includes common edges and those carrying the same `configuration` ID. Business and knowledge dates select applicable revisions.
+
+Set `rounding_policy.increments` to positive material-specific issue quanta. Choose `mode="operation"` to round every occurrence, `"batch"` to pool requirements within the same batch before rounding each material, or `"aggregate"` to pool all demand before rounding at each material. Rounding is upward; the rounded amount drives the next level. For three orders of one A, suppose each A needs 0.4 B, and each B needs 0.25 C. B and C are issued as whole pieces. Two orders share batch X; the third belongs to batch Y. Operation rounding requires three C, batch rounding requires two, and aggregate rounding requires one. The postings expose unrounded quantities and excess. When trace is enabled, pooled issues are attributed back to their demand paths in proportion to their unrounded contributions.
+
+Declare canonical units by material in `rounding_policy.material_units`. An edge's coefficient is measured in `child_uom` per `basis_qty` of `parent_uom`; the basis defaults to one. Supply material-specific dated conversion contexts in `unit_contexts` for conversions that depend on density or piece mass. If one A uses 2 kg of B and 100 g of B require 10 g of C, one A requires 0.2 kg of C. The output identifies each declared leaf unit.
+
+For pegging, `withdrawable=false` prevents allocation from a supply record even if it is technically qualified. A `blocked` subquantity remains physically on hand. With 5 in stock and 3 under quarantine, at most 2 can be assigned. Fixed bindings are checked against the same available quantity.

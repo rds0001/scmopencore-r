@@ -1,0 +1,751 @@
+{
+  "failures": [
+    {
+      "asset": "ASSET-0001",
+      "known_from": 1,
+      "period": 0,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0002",
+      "known_from": 2,
+      "period": 1,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0003",
+      "known_from": 3,
+      "period": 2,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0004",
+      "known_from": 4,
+      "period": 3,
+      "spare_failures": 1,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0005",
+      "known_from": 5,
+      "period": 4,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0006",
+      "known_from": 6,
+      "period": 5,
+      "spare_failures": 0,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0007",
+      "known_from": 7,
+      "period": 6,
+      "spare_failures": 0,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0008",
+      "known_from": 8,
+      "period": 7,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0009",
+      "known_from": 9,
+      "period": 8,
+      "spare_failures": 1,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0010",
+      "known_from": 10,
+      "period": 9,
+      "spare_failures": 3,
+      "window_days_lost": 2
+    },
+    {
+      "asset": "ASSET-0011",
+      "known_from": 11,
+      "period": 10,
+      "spare_failures": 2,
+      "window_days_lost": 2
+    },
+    {
+      "asset": "ASSET-0012",
+      "known_from": 12,
+      "period": 11,
+      "spare_failures": 1,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0013",
+      "known_from": 13,
+      "period": 12,
+      "spare_failures": 1,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0014",
+      "known_from": 14,
+      "period": 13,
+      "spare_failures": 0,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0015",
+      "known_from": 15,
+      "period": 14,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0016",
+      "known_from": 16,
+      "period": 15,
+      "spare_failures": 1,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0017",
+      "known_from": 17,
+      "period": 16,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0018",
+      "known_from": 18,
+      "period": 17,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0019",
+      "known_from": 19,
+      "period": 18,
+      "spare_failures": 1,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0020",
+      "known_from": 20,
+      "period": 19,
+      "spare_failures": 1,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0021",
+      "known_from": 21,
+      "period": 20,
+      "spare_failures": 0,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0022",
+      "known_from": 22,
+      "period": 21,
+      "spare_failures": 3,
+      "window_days_lost": 2
+    },
+    {
+      "asset": "ASSET-0023",
+      "known_from": 23,
+      "period": 22,
+      "spare_failures": 4,
+      "window_days_lost": 2
+    },
+    {
+      "asset": "ASSET-0024",
+      "known_from": 24,
+      "period": 23,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0025",
+      "known_from": 25,
+      "period": 24,
+      "spare_failures": 0,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0026",
+      "known_from": 26,
+      "period": 25,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0027",
+      "known_from": 27,
+      "period": 26,
+      "spare_failures": 0,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0028",
+      "known_from": 28,
+      "period": 27,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0029",
+      "known_from": 29,
+      "period": 28,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0030",
+      "known_from": 30,
+      "period": 29,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0031",
+      "known_from": 31,
+      "period": 30,
+      "spare_failures": 1,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0032",
+      "known_from": 32,
+      "period": 31,
+      "spare_failures": 0,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0033",
+      "known_from": 33,
+      "period": 32,
+      "spare_failures": 1,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0034",
+      "known_from": 34,
+      "period": 33,
+      "spare_failures": 4,
+      "window_days_lost": 2
+    },
+    {
+      "asset": "ASSET-0035",
+      "known_from": 35,
+      "period": 34,
+      "spare_failures": 4,
+      "window_days_lost": 2
+    },
+    {
+      "asset": "ASSET-0036",
+      "known_from": 36,
+      "period": 35,
+      "spare_failures": 0,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0037",
+      "known_from": 37,
+      "period": 36,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0038",
+      "known_from": 38,
+      "period": 37,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0039",
+      "known_from": 39,
+      "period": 38,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0040",
+      "known_from": 40,
+      "period": 39,
+      "spare_failures": 0,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0041",
+      "known_from": 41,
+      "period": 40,
+      "spare_failures": 0,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0042",
+      "known_from": 42,
+      "period": 41,
+      "spare_failures": 0,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0043",
+      "known_from": 43,
+      "period": 42,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0044",
+      "known_from": 44,
+      "period": 43,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0045",
+      "known_from": 45,
+      "period": 44,
+      "spare_failures": 1,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0046",
+      "known_from": 46,
+      "period": 45,
+      "spare_failures": 4,
+      "window_days_lost": 2
+    },
+    {
+      "asset": "ASSET-0047",
+      "known_from": 47,
+      "period": 46,
+      "spare_failures": 4,
+      "window_days_lost": 2
+    },
+    {
+      "asset": "ASSET-0048",
+      "known_from": 48,
+      "period": 47,
+      "spare_failures": 1,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0049",
+      "known_from": 49,
+      "period": 48,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0050",
+      "known_from": 50,
+      "period": 49,
+      "spare_failures": 0,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0051",
+      "known_from": 51,
+      "period": 50,
+      "spare_failures": 0,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0052",
+      "known_from": 52,
+      "period": 51,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0053",
+      "known_from": 53,
+      "period": 52,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0054",
+      "known_from": 54,
+      "period": 53,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0055",
+      "known_from": 55,
+      "period": 54,
+      "spare_failures": 1,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0056",
+      "known_from": 56,
+      "period": 55,
+      "spare_failures": 1,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0057",
+      "known_from": 57,
+      "period": 56,
+      "spare_failures": 2,
+      "window_days_lost": 0
+    },
+    {
+      "asset": "ASSET-0058",
+      "known_from": 58,
+      "period": 57,
+      "spare_failures": 3,
+      "window_days_lost": 2
+    },
+    {
+      "asset": "ASSET-0059",
+      "known_from": 59,
+      "period": 58,
+      "spare_failures": 3,
+      "window_days_lost": 2
+    },
+    {
+      "asset": "ASSET-0060",
+      "known_from": 60,
+      "period": 59,
+      "spare_failures": 1,
+      "window_days_lost": 0
+    }
+  ],
+  "qualifications": [
+    {
+      "id": "lic-REV-0001",
+      "from_revision": "REV-0001",
+      "to_revision": "REV-0011",
+      "valid_from": 0,
+      "valid_to": 61,
+      "known_from": 0,
+      "qualified": true
+    },
+    {
+      "id": "lic-REV-0002",
+      "from_revision": "REV-0002",
+      "to_revision": "REV-0012",
+      "valid_from": 0,
+      "valid_to": 61,
+      "known_from": 0,
+      "qualified": true
+    },
+    {
+      "id": "lic-REV-0003",
+      "from_revision": "REV-0003",
+      "to_revision": "REV-0013",
+      "valid_from": 0,
+      "valid_to": 61,
+      "known_from": 0,
+      "qualified": true
+    },
+    {
+      "id": "lic-REV-0004",
+      "from_revision": "REV-0004",
+      "to_revision": "REV-0014",
+      "valid_from": 0,
+      "valid_to": 61,
+      "known_from": 0,
+      "qualified": true
+    },
+    {
+      "id": "lic-REV-0005",
+      "from_revision": "REV-0005",
+      "to_revision": "REV-0015",
+      "valid_from": 0,
+      "valid_to": 61,
+      "known_from": 0,
+      "qualified": true
+    },
+    {
+      "id": "lic-REV-0006",
+      "from_revision": "REV-0006",
+      "to_revision": "REV-0016",
+      "valid_from": 0,
+      "valid_to": 61,
+      "known_from": 0,
+      "qualified": true
+    },
+    {
+      "id": "lic-REV-0007",
+      "from_revision": "REV-0007",
+      "to_revision": "REV-0017",
+      "valid_from": 0,
+      "valid_to": 61,
+      "known_from": 0,
+      "qualified": true
+    },
+    {
+      "id": "lic-REV-0008",
+      "from_revision": "REV-0008",
+      "to_revision": "REV-0018",
+      "valid_from": 0,
+      "valid_to": 61,
+      "known_from": 0,
+      "qualified": true
+    },
+    {
+      "id": "lic-REV-0009",
+      "from_revision": "REV-0009",
+      "to_revision": "REV-0019",
+      "valid_from": 0,
+      "valid_to": 61,
+      "known_from": 0,
+      "qualified": true
+    },
+    {
+      "id": "lic-REV-0010",
+      "from_revision": "REV-0010",
+      "to_revision": "REV-0020",
+      "valid_from": 0,
+      "valid_to": 61,
+      "known_from": 0,
+      "qualified": true
+    }
+  ],
+  "purchases": {
+    "last_buy": [
+      {
+        "id": "final-REV-0001",
+        "revision": "REV-0001",
+        "month": 3,
+        "qty": 5
+      },
+      {
+        "id": "final-REV-0002",
+        "revision": "REV-0002",
+        "month": 4,
+        "qty": 4
+      },
+      {
+        "id": "final-REV-0003",
+        "revision": "REV-0003",
+        "month": 5,
+        "qty": 3
+      },
+      {
+        "id": "final-REV-0004",
+        "revision": "REV-0004",
+        "month": 6,
+        "qty": 2
+      },
+      {
+        "id": "final-REV-0005",
+        "revision": "REV-0005",
+        "month": 7,
+        "qty": 1
+      },
+      {
+        "id": "final-REV-0012",
+        "revision": "REV-0012",
+        "month": 8,
+        "qty": 5
+      },
+      {
+        "id": "final-REV-0013",
+        "revision": "REV-0013",
+        "month": 3,
+        "qty": 4
+      },
+      {
+        "id": "final-REV-0014",
+        "revision": "REV-0014",
+        "month": 4,
+        "qty": 3
+      },
+      {
+        "id": "final-REV-0015",
+        "revision": "REV-0015",
+        "month": 5,
+        "qty": 2
+      },
+      {
+        "id": "final-REV-0016",
+        "revision": "REV-0016",
+        "month": 6,
+        "qty": 1
+      }
+    ],
+    "retrofit": [],
+    "repair": []
+  },
+  "repair": {
+    "capacity": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "lead_months": 2,
+    "unit_cost_eur": "8"
+  },
+  "economics": {
+    "service_cost_eur": "12",
+    "unserved_cost_eur": "150",
+    "unsupported_month_eur": "2",
+    "holding_unit_month_eur": "0.10",
+    "salvage_unit_eur": {
+      "MAT-0001": "4",
+      "MAT-0002": "4",
+      "MAT-0003": "4",
+      "MAT-0004": "4",
+      "MAT-0005": "4",
+      "MAT-0006": "4",
+      "MAT-0007": "4",
+      "MAT-0008": "4",
+      "MAT-0009": "4",
+      "MAT-0010": "4",
+      "MAT-0011": "4",
+      "MAT-0012": "4",
+      "MAT-0013": "4",
+      "MAT-0014": "4",
+      "MAT-0015": "4",
+      "MAT-0016": "4",
+      "MAT-0017": "4",
+      "MAT-0018": "4",
+      "MAT-0019": "4",
+      "MAT-0020": "4",
+      "MAT-0021": "4",
+      "MAT-0022": "4",
+      "MAT-0023": "4",
+      "MAT-0024": "4",
+      "MAT-0025": "4",
+      "MAT-0026": "4",
+      "MAT-0027": "4",
+      "MAT-0028": "4",
+      "MAT-0029": "4",
+      "MAT-0030": "4",
+      "MAT-0031": "4",
+      "MAT-0032": "4",
+      "MAT-0033": "4",
+      "MAT-0034": "4",
+      "MAT-0035": "4",
+      "MAT-0036": "4",
+      "MAT-0037": "4",
+      "MAT-0038": "4",
+      "MAT-0039": "4",
+      "MAT-0040": "4"
+    },
+    "disposal_per_exchange_eur": "5"
+  },
+  "support_updates": [
+    {
+      "entity": "REV-0001",
+      "field": "software_support_end",
+      "id": "EVENT-1",
+      "kind": "base",
+      "known_from": 0,
+      "valid_from": 0,
+      "value": 12
+    },
+    {
+      "entity": "REV-0001",
+      "field": "software_support_end",
+      "id": "EVENT-2",
+      "kind": "revision",
+      "known_from": 1,
+      "valid_from": 2,
+      "value": 11
+    },
+    {
+      "entity": "REV-0001",
+      "field": "software_support_end",
+      "id": "EVENT-3",
+      "kind": "disruption",
+      "known_from": 2,
+      "valid_from": 3,
+      "value": 10
+    },
+    {
+      "entity": "REV-0001",
+      "field": "software_support_end",
+      "id": "EVENT-4",
+      "kind": "correction",
+      "known_from": 4,
+      "valid_from": 3,
+      "value": 11
+    }
+  ],
+  "window_interruptions": [
+    {
+      "id": "loss-WINDOW-0005",
+      "window": "WINDOW-0005",
+      "period": 21,
+      "known_from": 22,
+      "lost_slots": 4
+    },
+    {
+      "id": "loss-WINDOW-0010",
+      "window": "WINDOW-0010",
+      "period": 46,
+      "known_from": 47,
+      "lost_slots": 5
+    }
+  ]
+}

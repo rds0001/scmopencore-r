@@ -1,0 +1,1526 @@
+{
+  "scenario_id": "W06-P2P-SETTLEMENT",
+  "description": "Separate synthetic dated evidence. Source documents are retained. The receipt journal is an independent opening-day scenario and does not restate later aggregate controls.",
+  "order_terms": [
+    {
+      "id": "PO-0002",
+      "order_day": -4,
+      "known_day": -4,
+      "offer_id": "FX-INDEX-BID",
+      "offers": [
+        {
+          "qualified": true,
+          "supplier": "SUP-0002",
+          "unit_price": "10",
+          "offer_id": "FX-INDEX-BID",
+          "currency": "USD",
+          "fx_series": "spot",
+          "valid_from": -8,
+          "valid_to": -3,
+          "known_from": -7,
+          "index_series": "metal",
+          "fixed_weight": 0,
+          "index_basis": "old",
+          "base_index": "100",
+          "rebase": {
+            "id": "bridge",
+            "from_basis": "old",
+            "to_basis": "new",
+            "factor": "2",
+            "known_day": -5
+          }
+        },
+        {
+          "qualified": true,
+          "supplier": "SUP-0003",
+          "unit_price": "19",
+          "offer_id": "LOCAL-BID",
+          "valid_from": -8,
+          "valid_to": -3,
+          "known_from": -7
+        }
+      ]
+    }
+  ],
+  "financial_facts": [
+    {
+      "id": "FX-1",
+      "kind": "fx",
+      "series": "spot",
+      "basis": "USD/EUR",
+      "day": -6,
+      "known_day": -5,
+      "value": "1.5"
+    },
+    {
+      "id": "IDX-1",
+      "kind": "index",
+      "series": "metal",
+      "basis": "new",
+      "day": -6,
+      "known_day": -5,
+      "value": "240"
+    },
+    {
+      "id": "IDX-2",
+      "kind": "index",
+      "series": "metal",
+      "basis": "new",
+      "day": -6,
+      "known_day": -3,
+      "value": "260"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "GR-0001",
+      "po_id": "PO-0001",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0002",
+      "po_id": "PO-0002",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0003",
+      "po_id": "PO-0003",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0004",
+      "po_id": "PO-0004",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0005",
+      "po_id": "PO-0005",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0006",
+      "po_id": "PO-0006",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0007",
+      "po_id": "PO-0007",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0008",
+      "po_id": "PO-0008",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0009",
+      "po_id": "PO-0009",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0010",
+      "po_id": "PO-0010",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0011",
+      "po_id": "PO-0011",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0012",
+      "po_id": "PO-0012",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0013",
+      "po_id": "PO-0013",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0014",
+      "po_id": "PO-0014",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0015",
+      "po_id": "PO-0015",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0016",
+      "po_id": "PO-0016",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0017",
+      "po_id": "PO-0017",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0018",
+      "po_id": "PO-0018",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0019",
+      "po_id": "PO-0019",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0020",
+      "po_id": "PO-0020",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0021",
+      "po_id": "PO-0021",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0022",
+      "po_id": "PO-0022",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0023",
+      "po_id": "PO-0023",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0024",
+      "po_id": "PO-0024",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0025",
+      "po_id": "PO-0025",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0026",
+      "po_id": "PO-0026",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0027",
+      "po_id": "PO-0027",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0028",
+      "po_id": "PO-0028",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0029",
+      "po_id": "PO-0029",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0030",
+      "po_id": "PO-0030",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0031",
+      "po_id": "PO-0031",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0032",
+      "po_id": "PO-0032",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0033",
+      "po_id": "PO-0033",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0034",
+      "po_id": "PO-0034",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0035",
+      "po_id": "PO-0035",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0036",
+      "po_id": "PO-0036",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0037",
+      "po_id": "PO-0037",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0038",
+      "po_id": "PO-0038",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0039",
+      "po_id": "PO-0039",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0040",
+      "po_id": "PO-0040",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0041",
+      "po_id": "PO-0041",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0042",
+      "po_id": "PO-0042",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0043",
+      "po_id": "PO-0043",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0044",
+      "po_id": "PO-0044",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0045",
+      "po_id": "PO-0045",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0046",
+      "po_id": "PO-0046",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0047",
+      "po_id": "PO-0047",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0048",
+      "po_id": "PO-0048",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0049",
+      "po_id": "PO-0049",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0050",
+      "po_id": "PO-0050",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0051",
+      "po_id": "PO-0051",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0052",
+      "po_id": "PO-0052",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0053",
+      "po_id": "PO-0053",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0054",
+      "po_id": "PO-0054",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0055",
+      "po_id": "PO-0055",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0056",
+      "po_id": "PO-0056",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0057",
+      "po_id": "PO-0057",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0058",
+      "po_id": "PO-0058",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0059",
+      "po_id": "PO-0059",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0060",
+      "po_id": "PO-0060",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0061",
+      "po_id": "PO-0061",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0062",
+      "po_id": "PO-0062",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0063",
+      "po_id": "PO-0063",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0064",
+      "po_id": "PO-0064",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0065",
+      "po_id": "PO-0065",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0066",
+      "po_id": "PO-0066",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0067",
+      "po_id": "PO-0067",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0068",
+      "po_id": "PO-0068",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0069",
+      "po_id": "PO-0069",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0070",
+      "po_id": "PO-0070",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0071",
+      "po_id": "PO-0071",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0072",
+      "po_id": "PO-0072",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0073",
+      "po_id": "PO-0073",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0074",
+      "po_id": "PO-0074",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0075",
+      "po_id": "PO-0075",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0076",
+      "po_id": "PO-0076",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0077",
+      "po_id": "PO-0077",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0078",
+      "po_id": "PO-0078",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0079",
+      "po_id": "PO-0079",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0080",
+      "po_id": "PO-0080",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0081",
+      "po_id": "PO-0081",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0082",
+      "po_id": "PO-0082",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0083",
+      "po_id": "PO-0083",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0084",
+      "po_id": "PO-0084",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0085",
+      "po_id": "PO-0085",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0086",
+      "po_id": "PO-0086",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0087",
+      "po_id": "PO-0087",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0088",
+      "po_id": "PO-0088",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0089",
+      "po_id": "PO-0089",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0090",
+      "po_id": "PO-0090",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0091",
+      "po_id": "PO-0091",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0092",
+      "po_id": "PO-0092",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0093",
+      "po_id": "PO-0093",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0094",
+      "po_id": "PO-0094",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0095",
+      "po_id": "PO-0095",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0096",
+      "po_id": "PO-0096",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0097",
+      "po_id": "PO-0097",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0098",
+      "po_id": "PO-0098",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0099",
+      "po_id": "PO-0099",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0100",
+      "po_id": "PO-0100",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0101",
+      "po_id": "PO-0101",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0102",
+      "po_id": "PO-0102",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0103",
+      "po_id": "PO-0103",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0104",
+      "po_id": "PO-0104",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0105",
+      "po_id": "PO-0105",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0106",
+      "po_id": "PO-0106",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0107",
+      "po_id": "PO-0107",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0108",
+      "po_id": "PO-0108",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0109",
+      "po_id": "PO-0109",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0110",
+      "po_id": "PO-0110",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0111",
+      "po_id": "PO-0111",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0112",
+      "po_id": "PO-0112",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0113",
+      "po_id": "PO-0113",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0114",
+      "po_id": "PO-0114",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0115",
+      "po_id": "PO-0115",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0116",
+      "po_id": "PO-0116",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0117",
+      "po_id": "PO-0117",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0118",
+      "po_id": "PO-0118",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0119",
+      "po_id": "PO-0119",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0120",
+      "po_id": "PO-0120",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0121",
+      "po_id": "PO-0121",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0122",
+      "po_id": "PO-0122",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0123",
+      "po_id": "PO-0123",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0124",
+      "po_id": "PO-0124",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0125",
+      "po_id": "PO-0125",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0126",
+      "po_id": "PO-0126",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0127",
+      "po_id": "PO-0127",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0128",
+      "po_id": "PO-0128",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0129",
+      "po_id": "PO-0129",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0130",
+      "po_id": "PO-0130",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0131",
+      "po_id": "PO-0131",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0132",
+      "po_id": "PO-0132",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0133",
+      "po_id": "PO-0133",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0134",
+      "po_id": "PO-0134",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0135",
+      "po_id": "PO-0135",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0136",
+      "po_id": "PO-0136",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0137",
+      "po_id": "PO-0137",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0138",
+      "po_id": "PO-0138",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0139",
+      "po_id": "PO-0139",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0140",
+      "po_id": "PO-0140",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0141",
+      "po_id": "PO-0141",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0142",
+      "po_id": "PO-0142",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0143",
+      "po_id": "PO-0143",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0144",
+      "po_id": "PO-0144",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0145",
+      "po_id": "PO-0145",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0146",
+      "po_id": "PO-0146",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0147",
+      "po_id": "PO-0147",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0148",
+      "po_id": "PO-0148",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0149",
+      "po_id": "PO-0149",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0150",
+      "po_id": "PO-0150",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0151",
+      "po_id": "PO-0151",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0152",
+      "po_id": "PO-0152",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0153",
+      "po_id": "PO-0153",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0154",
+      "po_id": "PO-0154",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0155",
+      "po_id": "PO-0155",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0156",
+      "po_id": "PO-0156",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0157",
+      "po_id": "PO-0157",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0158",
+      "po_id": "PO-0158",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0159",
+      "po_id": "PO-0159",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0160",
+      "po_id": "PO-0160",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0161",
+      "po_id": "PO-0161",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0162",
+      "po_id": "PO-0162",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0163",
+      "po_id": "PO-0163",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0164",
+      "po_id": "PO-0164",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0165",
+      "po_id": "PO-0165",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0166",
+      "po_id": "PO-0166",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0167",
+      "po_id": "PO-0167",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0168",
+      "po_id": "PO-0168",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0169",
+      "po_id": "PO-0169",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0170",
+      "po_id": "PO-0170",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0171",
+      "po_id": "PO-0171",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0172",
+      "po_id": "PO-0172",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0173",
+      "po_id": "PO-0173",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0174",
+      "po_id": "PO-0174",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0175",
+      "po_id": "PO-0175",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0176",
+      "po_id": "PO-0176",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0177",
+      "po_id": "PO-0177",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0178",
+      "po_id": "PO-0178",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0179",
+      "po_id": "PO-0179",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0180",
+      "po_id": "PO-0180",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0181",
+      "po_id": "PO-0181",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0182",
+      "po_id": "PO-0182",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0183",
+      "po_id": "PO-0183",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0184",
+      "po_id": "PO-0184",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0185",
+      "po_id": "PO-0185",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0186",
+      "po_id": "PO-0186",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0187",
+      "po_id": "PO-0187",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0188",
+      "po_id": "PO-0188",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0189",
+      "po_id": "PO-0189",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0190",
+      "po_id": "PO-0190",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0191",
+      "po_id": "PO-0191",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0192",
+      "po_id": "PO-0192",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0193",
+      "po_id": "PO-0193",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0194",
+      "po_id": "PO-0194",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    },
+    {
+      "id": "GR-0195",
+      "po_id": "PO-0195",
+      "day": -3,
+      "known_day": -3,
+      "qty": 6
+    },
+    {
+      "id": "GR-0196",
+      "po_id": "PO-0196",
+      "day": -3,
+      "known_day": -3,
+      "qty": 7
+    },
+    {
+      "id": "GR-0197",
+      "po_id": "PO-0197",
+      "day": -3,
+      "known_day": -3,
+      "qty": 8
+    },
+    {
+      "id": "GR-0198",
+      "po_id": "PO-0198",
+      "day": -3,
+      "known_day": -3,
+      "qty": 9
+    },
+    {
+      "id": "GR-0199",
+      "po_id": "PO-0199",
+      "day": -3,
+      "known_day": -3,
+      "qty": 4
+    },
+    {
+      "id": "GR-0200",
+      "po_id": "PO-0200",
+      "day": -3,
+      "known_day": -3,
+      "qty": 5
+    }
+  ],
+  "extra_invoices": [
+    {
+      "id": "CN-0002",
+      "po_id": "PO-0002",
+      "posting_day": 1,
+      "qty": 1,
+      "unit_price": "18",
+      "currency": "EUR",
+      "credit_against": "INV-0003",
+      "credit_kind": "quantity"
+    },
+    {
+      "id": "NEW-0002",
+      "po_id": "PO-0002",
+      "posting_day": 2,
+      "qty": 1,
+      "unit_price": "18",
+      "currency": "EUR"
+    }
+  ],
+  "payments": [
+    {
+      "id": "BANK-1",
+      "invoice_id": "INV-0003",
+      "day": 0,
+      "known_day": 0,
+      "amount": "36",
+      "currency": "EUR",
+      "confirmed": true
+    },
+    {
+      "id": "BANK-2",
+      "invoice_id": "CN-0002",
+      "day": 2,
+      "known_day": 3,
+      "amount": "18",
+      "currency": "EUR",
+      "confirmed": true,
+      "direction": "refund"
+    },
+    {
+      "id": "BANK-3",
+      "invoice_id": "NEW-0002",
+      "day": 3,
+      "known_day": 3,
+      "amount": "18",
+      "currency": "EUR",
+      "confirmed": false
+    }
+  ]
+}

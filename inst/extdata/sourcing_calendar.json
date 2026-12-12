@@ -1,0 +1,47 @@
+{
+  "currency": "EUR",
+  "requirements": {
+    "adapter": [
+      1,
+      0,
+      3
+    ]
+  },
+  "opening": {
+    "adapter": 0
+  },
+  "lanes": [
+    {
+      "id": "factory",
+      "item": "adapter",
+      "qualified": true,
+      "lead_time": 2,
+      "capacity": [
+        3,
+        0,
+        0
+      ],
+      "minimum_order": 3,
+      "multiple": 3,
+      "fixed_cost": "0",
+      "unit_cost": "1",
+      "dependency_group": "plant-north"
+    },
+    {
+      "id": "local",
+      "item": "adapter",
+      "qualified": true,
+      "lead_time": 0,
+      "capacity": [
+        3,
+        3,
+        3
+      ],
+      "minimum_order": 1,
+      "multiple": 1,
+      "fixed_cost": "0",
+      "unit_cost": "4",
+      "dependency_group": "plant-south"
+    }
+  ]
+}

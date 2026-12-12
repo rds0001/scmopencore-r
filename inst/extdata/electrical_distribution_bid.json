@@ -1,0 +1,80 @@
+{
+  "offer_price": "1000",
+  "target_contribution_rate": "0.20",
+  "initial_cash": "0",
+  "due_day": 9,
+  "damages_per_day": "50",
+  "damages_cap": "100",
+  "horizon_day": 20,
+  "required_evidence": [
+    "design_release",
+    "site_permission"
+  ],
+  "evidence": {
+    "design_release": true,
+    "site_permission": true
+  },
+  "fat_days": 2,
+  "transport_days": 1,
+  "install_days": 2,
+  "site_windows": [
+    {
+      "start": 6,
+      "end": 8
+    },
+    {
+      "start": 11,
+      "end": 14
+    }
+  ],
+  "bookings": [
+    {
+      "project": "BOOKED-1",
+      "resource": "FAT",
+      "start": 4,
+      "end": 6
+    },
+    {
+      "project": "BOOKED-2",
+      "resource": "INSTALL",
+      "start": 8,
+      "end": 10
+    }
+  ],
+  "options": [
+    {
+      "id": "BASE",
+      "material_day": 3,
+      "expedite_cost": "0"
+    },
+    {
+      "id": "EXPRESS",
+      "material_day": 2,
+      "expedite_cost": "60"
+    }
+  ],
+  "base_option": "BASE",
+  "costs": {
+    "material": "400",
+    "fat": "150",
+    "installation": "150"
+  },
+  "installments": [
+    {
+      "event": "award",
+      "share": "0.2",
+      "lag": 0
+    },
+    {
+      "event": "fat_finish",
+      "share": "0.3",
+      "lag": 0
+    },
+    {
+      "event": "install_finish",
+      "share": "0.5",
+      "lag": 2
+    }
+  ],
+  "currency": "EUR"
+}

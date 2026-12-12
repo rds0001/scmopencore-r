@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "world_id": "W00_CUSTOMER_SOLUTION",
+  "status": "GENERATED_FIXTURE",
+  "synthetic": true,
+  "currency": "EUR",
+  "quantity_uom": "PCS",
+  "time_basis": {
+    "origin": "DAY_0",
+    "days": "integer working-day indices; every modeled day is a workday",
+    "intervals": "half-open [start,finish)",
+    "horizon_day": 14
+  },
+  "materials": [
+    {
+      "id": "KIT",
+      "description": "Industrial control kit"
+    },
+    {
+      "id": "CTRL",
+      "description": "Qualified controller"
+    },
+    {
+      "id": "SENSOR",
+      "description": "Compatible sensor"
+    }
+  ],
+  "bom": {
+    "root": "KIT",
+    "qty": "4",
+    "edges": [
+      {
+        "parent": "KIT",
+        "child": "CTRL",
+        "coefficient": "1",
+        "scrap": "0",
+        "scrap_mode": "loss"
+      },
+      {
+        "parent": "KIT",
+        "child": "SENSOR",
+        "coefficient": "2",
+        "scrap": "0",
+        "scrap_mode": "loss"
+      }
+    ]
+  },
+  "inventory_at_day0": {
+    "CTRL": "3",
+    "SENSOR": "8"
+  },
+  "receipts_baseline": [
+    {
+      "id": "REC-4",
+      "material": "CTRL",
+      "qty": "1",
+      "arrival_day": 3
+    }
+  ],
+  "disruption": {
+    "id": "EV-1",
+    "known_day": 0,
+    "receipt_id": "REC-4",
+    "original_arrival_day": 3,
+    "revised_arrival_day": 8,
+    "qty": "1",
+    "cause": "transport_delay"
+  },
+  "projects": [
+    {
+      "id": "P-A",
+      "kits": "2",
+      "tier": 1,
+      "base_margin": "100",
+      "due_finish_day": 6,
+      "daily_penalty": "0"
+    },
+    {
+      "id": "P-B",
+      "kits": "1",
+      "tier": 2,
+      "base_margin": "90",
+      "due_finish_day": 6,
+      "daily_penalty": "0"
+    },
+    {
+      "id": "P-C",
+      "kits": "1",
+      "tier": 2,
+      "base_margin": "60",
+      "due_finish_day": 6,
+      "daily_penalty": "40"
+    }
+  ],
+  "resource_contract": {
+    "assembly_kit_capacity_per_day": "4",
+    "test_kit_capacity_per_day": "4",
+    "installation_kit_capacity_per_day": "4",
+    "available_days": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "stage_duration_days": 1,
+    "no_setup": "All kits use the same qualified configuration.",
+    "other_demand": "none"
+  },
+  "nonmaterial_prerequisites": [
+    {
+      "id": "DOC",
+      "description": "Approved technical documentation",
+      "ready_day": 2
+    },
+    {
+      "id": "LIC",
+      "description": "Configuration and licence entitlement",
+      "ready_day": 0,
+      "valid_through_day": 14
+    },
+    {
+      "id": "SITE",
+      "description": "Customer access and installation release",
+      "ready_day": 5,
+      "valid_through_day": 12
+    }
+  ],
+  "execution_contract": {
+    "earliest_assembly_start_day": 3,
+    "stages": [
+      "ASSEMBLY",
+      "TEST",
+      "INSTALL"
+    ],
+    "all_projects_eventually_delivered": true,
+    "revenue_loss_on_delay": false,
+    "penalty_basis": "Per calendar-model workday after complete installation, no cap. No penalty for partial delivery of P-C because it is one indivisible kit.",
+    "base_margin_scope": "Total per project, excluding incremental recovery cost and penalty; amounts are not per unit."
+  },
+  "qualified_recovery_options": [
+    {
+      "id": "AIR",
+      "material": "CTRL",
+      "qty": "1",
+      "arrival_day": 5,
+      "additional_cost": "90",
+      "available_capacity": "1",
+      "qualified": true,
+      "mode": "expedite"
+    },
+    {
+      "id": "SECOND",
+      "material": "CTRL",
+      "qty": "1",
+      "arrival_day": 3,
+      "additional_cost": "150",
+      "available_capacity": "1",
+      "qualified": true,
+      "mode": "additional"
+    }
+  ],
+  "reference_bindings": {
+    "bom_case": "REF-042",
+    "allocation_case": "REF-043",
+    "baseline_project_case": "REF-017",
+    "disrupted_project_case": "REF-044",
+    "recovery_case": "REF-045"
+  },
+  "frozen_method_inputs": {
+    "allocation": {
+      "supply": {
+        "CTRL": "3",
+        "SENSOR": "8"
+      },
+      "orders": [
+        {
+          "id": "P-A",
+          "tier": 1,
+          "requirements": {
+            "CTRL": "2",
+            "SENSOR": "4"
+          },
+          "margin": "100",
+          "mandatory": false
+        },
+        {
+          "id": "P-B",
+          "tier": 2,
+          "requirements": {
+            "CTRL": "1",
+            "SENSOR": "2"
+          },
+          "margin": "90",
+          "mandatory": false
+        },
+        {
+          "id": "P-C",
+          "tier": 2,
+          "requirements": {
+            "CTRL": "1",
+            "SENSOR": "2"
+          },
+          "margin": "60",
+          "mandatory": false
+        }
+      ]
+    },
+    "baseline_project": {
+      "jobs": [
+        {
+          "id": "MATERIAL",
+          "duration": 3,
+          "predecessors": []
+        },
+        {
+          "id": "DOC",
+          "duration": 2,
+          "predecessors": []
+        },
+        {
+          "id": "ASSEMBLY",
+          "duration": 1,
+          "predecessors": [
+            "MATERIAL",
+            "DOC"
+          ]
+        },
+        {
+          "id": "TEST",
+          "duration": 1,
+          "predecessors": [
+            "ASSEMBLY"
+          ]
+        },
+        {
+          "id": "INSTALL",
+          "duration": 1,
+          "predecessors": [
+            "TEST"
+          ]
+        }
+      ]
+    },
+    "disrupted_project": {
+      "jobs": [
+        {
+          "id": "MATERIAL",
+          "duration": 8,
+          "predecessors": []
+        },
+        {
+          "id": "DOC",
+          "duration": 2,
+          "predecessors": []
+        },
+        {
+          "id": "ASSEMBLY",
+          "duration": 1,
+          "predecessors": [
+            "MATERIAL",
+            "DOC"
+          ]
+        },
+        {
+          "id": "TEST",
+          "duration": 1,
+          "predecessors": [
+            "ASSEMBLY"
+          ]
+        },
+        {
+          "id": "INSTALL",
+          "duration": 1,
+          "predecessors": [
+            "TEST"
+          ]
+        }
+      ]
+    },
+    "recovery": {
+      "delay_days": 5,
+      "daily_penalty": "40",
+      "penalty_cap": null,
+      "options": [
+        {
+          "id": "AIR",
+          "saved_days": 3,
+          "additional_cost": "90"
+        },
+        {
+          "id": "SECOND",
+          "saved_days": 5,
+          "additional_cost": "150"
+        }
+      ]
+    }
+  },
+  "visibility": {
+    "input_role": "decision-time observable snapshot",
+    "oracle_truth_file": "oracle_truth.json",
+    "rule": "oracle truth is not supplied to a product computation or estimation step"
+  }
+}

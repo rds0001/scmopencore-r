@@ -1,0 +1,139 @@
+{
+  "world": {
+    "horizon": 6,
+    "depots": [
+      {
+        "id": "D"
+      }
+    ],
+    "spare_types": [
+      {
+        "id": "O"
+      },
+      {
+        "id": "N"
+      }
+    ],
+    "installed_assets": [
+      {
+        "id": "A",
+        "site": "D",
+        "revision": "R0",
+        "mounted_spare": "O"
+      }
+    ],
+    "qualification": [
+      {
+        "revision": "R0",
+        "approved_spares": [
+          "O"
+        ]
+      },
+      {
+        "revision": "R1",
+        "approved_spares": [
+          "N"
+        ]
+      }
+    ],
+    "repair_centers": [
+      {
+        "id": "C",
+        "repair_days": 2,
+        "inspection_slots_per_day": 2
+      }
+    ],
+    "stock": [
+      {
+        "depot": "D",
+        "spare": "O",
+        "serviceable": 1,
+        "quarantine": 1
+      },
+      {
+        "depot": "D",
+        "spare": "N",
+        "serviceable": 0,
+        "quarantine": 0
+      }
+    ],
+    "planned_services": [
+      {
+        "id": "V0",
+        "asset": "A",
+        "day": 0,
+        "spare": "O",
+        "alternatives": [
+          "N"
+        ],
+        "repair_center": "C"
+      },
+      {
+        "id": "V1",
+        "asset": "A",
+        "day": 1,
+        "spare": "O",
+        "alternatives": [
+          "N"
+        ],
+        "repair_center": "C"
+      },
+      {
+        "id": "V2",
+        "asset": "A",
+        "day": 2,
+        "spare": "O",
+        "alternatives": [
+          "N"
+        ],
+        "repair_center": "C"
+      },
+      {
+        "id": "V3",
+        "asset": "A",
+        "day": 3,
+        "spare": "O",
+        "alternatives": [
+          "N"
+        ],
+        "repair_center": "C"
+      }
+    ]
+  },
+  "lifecycle": {
+    "asset_revisions": [
+      {
+        "id": "EC",
+        "asset": "A",
+        "revision": "R1",
+        "valid_day": 1,
+        "known_day": 2
+      }
+    ],
+    "withdrawals": [
+      {
+        "id": "WD",
+        "spare": "O",
+        "valid_day": 1,
+        "known_day": 2
+      }
+    ],
+    "stock_targets": [
+      {
+        "depot": "D",
+        "spare": "N",
+        "target": 1,
+        "lead_days": 2,
+        "review_interval": 1,
+        "lot_multiple": 2,
+        "minimum_order": 2,
+        "unit_cost_eur": "5",
+        "order_cost_eur": "7"
+      }
+    ],
+    "economics": {
+      "holding_eur_per_unit_day": "0.5",
+      "missed_due_eur_per_job": "3"
+    }
+  }
+}

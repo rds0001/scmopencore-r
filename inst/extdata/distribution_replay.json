@@ -1,0 +1,122 @@
+{
+  "distribution_replay": {
+    "world": {
+      "horizon": 4,
+      "currency": "EUR",
+      "quantity_unit": "PCS",
+      "time_unit": "day",
+      "known_at": 0,
+      "materials": [
+        {
+          "id": "PART",
+          "uom": "PCS",
+          "unit_cost_eur": "10"
+        }
+      ],
+      "sites": [
+        {
+          "id": "A"
+        },
+        {
+          "id": "B"
+        },
+        {
+          "id": "C"
+        }
+      ],
+      "stock": [
+        {
+          "material": "PART",
+          "site": "A",
+          "physical": 2,
+          "disposition": true
+        },
+        {
+          "material": "PART",
+          "site": "B",
+          "physical": 0,
+          "disposition": true
+        },
+        {
+          "material": "PART",
+          "site": "C",
+          "physical": 8,
+          "disposition": false
+        }
+      ],
+      "replenishment": [
+        {
+          "material": "PART",
+          "moq": 2,
+          "multiple": 2,
+          "lead_days": 2
+        }
+      ],
+      "orders": [
+        {
+          "id": "O1",
+          "site": "B",
+          "material": "PART",
+          "qty": 2,
+          "due": 1
+        }
+      ]
+    },
+    "spot_cycle": [
+      {
+        "site": "B",
+        "material": "PART"
+      }
+    ],
+    "realized_periods": [
+      {
+        "period": 0,
+        "known_from": 1,
+        "customer_spot_pcs": 0,
+        "receipt_transit_days": 2
+      },
+      {
+        "period": 1,
+        "known_from": 2,
+        "customer_spot_pcs": 0,
+        "receipt_transit_days": 2
+      },
+      {
+        "period": 2,
+        "known_from": 3,
+        "customer_spot_pcs": 0,
+        "receipt_transit_days": 2
+      },
+      {
+        "period": 3,
+        "known_from": 4,
+        "customer_spot_pcs": 0,
+        "receipt_transit_days": 2
+      }
+    ],
+    "event_history": [],
+    "transfer_lanes": [
+      {
+        "from": "A",
+        "to": "B",
+        "lead_days": 1
+      },
+      {
+        "from": "C",
+        "to": "B",
+        "lead_days": 1
+      }
+    ],
+    "terms": {
+      "purchase_order_eur": "5",
+      "annual_holding_eur_per_unit": "3.65",
+      "transfer_eur_per_unit": "1",
+      "late_firm_eur_per_unit_day": "1",
+      "unserved_spot_eur_per_unit": "2",
+      "annual_capital_bps": 0,
+      "reference_transit_days": 2,
+      "review_days": 2
+    },
+    "include_events": true
+  }
+}

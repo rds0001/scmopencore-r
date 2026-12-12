@@ -1,0 +1,21 @@
+{
+  "source": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en",
+  "as_of": "2026-12-07",
+  "prices": {
+    "2026-Q1": {
+      "quarter": "2026-Q1",
+      "published": "2026-04-07",
+      "price": "75.36"
+    },
+    "2026-Q2": {
+      "quarter": "2026-Q2",
+      "published": "2026-07-06",
+      "price": "75.28"
+    },
+    "2026-Q3": {
+      "quarter": "2026-Q3",
+      "published": "2026-10-05",
+      "price": "82.32"
+    }
+  }
+}

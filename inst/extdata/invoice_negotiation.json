@@ -1,0 +1,71 @@
+{
+  "indexation": {
+    "base_price": "10",
+    "fixed_weight": "0.5",
+    "indices": [
+      {
+        "weight": "0.5",
+        "base": "10",
+        "current": "12"
+      }
+    ],
+    "freight": "1",
+    "duty": "0"
+  },
+  "match": {
+    "received_qty": 8,
+    "previously_invoiced_qty": 5,
+    "invoice_qty": 3,
+    "invoice_unit_price": 12,
+    "price_tolerance": 0,
+    "qty_tolerance": 0
+  },
+  "initial_cash": 10,
+  "currency": "EUR",
+  "invoice_day": 1,
+  "other_payments": [
+    {
+      "id": "CUSTOMER",
+      "day": 2,
+      "amount": 30
+    }
+  ],
+  "commercial_review": {
+    "should_cost": {
+      "materials": [
+        {
+          "id": "material",
+          "good_qty": 3,
+          "unit_cost": 2,
+          "yield": "0.75"
+        }
+      ],
+      "processes": [],
+      "lot_size": 4,
+      "setup_cost": 8,
+      "overhead_rate": 0,
+      "profit_rate": 0
+    },
+    "negotiation": {
+      "round_number": 0,
+      "eligible_terms": true,
+      "target": 9,
+      "walk_away": 13,
+      "approval_limit": 11,
+      "concession_curve": [
+        "0.25",
+        1
+      ],
+      "deadline": 3,
+      "known_at": 1
+    },
+    "project_events": [
+      {
+        "id": "recognized_revenue",
+        "kind": "revenue",
+        "amount": 50
+      }
+    ],
+    "proposal_day": 3
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "as_of": 0,
+  "existing_operations": [
+    {
+      "id": "A",
+      "ready_day": 0,
+      "predecessors": [],
+      "modes": [
+        {
+          "id": "X",
+          "duration": 2,
+          "loads": {
+            "cell": 1
+          },
+          "execution_cost": "0"
+        },
+        {
+          "id": "Y",
+          "duration": 2,
+          "loads": {
+            "outside": 1
+          },
+          "execution_cost": "4"
+        }
+      ]
+    }
+  ],
+  "candidate_operations": [
+    {
+      "id": "C",
+      "ready_day": 0,
+      "predecessors": [],
+      "modes": [
+        {
+          "id": "X",
+          "duration": 2,
+          "loads": {
+            "cell": 1
+          },
+          "execution_cost": "0"
+        }
+      ]
+    }
+  ],
+  "wip": [],
+  "capacities": {
+    "cell": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "outside": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "opening": {
+    "part": 2
+  },
+  "receipts": [],
+  "material_demand": {
+    "A": {
+      "part": 1
+    }
+  },
+  "gates": {
+    "A": true,
+    "C": true
+  },
+  "candidate_bom": {
+    "root": "unit",
+    "qty": 1,
+    "edges": [
+      {
+        "parent": "unit",
+        "child": "part",
+        "coefficient": 1,
+        "scrap": 0,
+        "scrap_mode": "loss"
+      }
+    ]
+  },
+  "consume_at": "C",
+  "due_day": 2,
+  "price": "40",
+  "incremental_cost": "20",
+  "late_penalty_per_day": "15",
+  "comparison": {
+    "currency": "EUR",
+    "candidate_id": "bid",
+    "existing_orders": [
+      {
+        "id": "booked",
+        "operations": [
+          "A"
+        ],
+        "release_day": 0,
+        "due_day": 2,
+        "late_penalty_per_day": "20"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1539 @@
+{
+  "W01": {
+    "as_of": "2026-12-07",
+    "known_at": "2026-12-07",
+    "known_day": 0,
+    "terms": {
+      "offer_price": "1000",
+      "target_contribution_rate": "0.20",
+      "initial_cash": "0",
+      "due_day": 9,
+      "damages_per_day": "50",
+      "damages_cap": "100",
+      "horizon_day": 20,
+      "required_evidence": [
+        "design_release",
+        "site_permission"
+      ],
+      "evidence": {
+        "design_release": true,
+        "site_permission": true
+      },
+      "fat_days": 2,
+      "transport_days": 1,
+      "install_days": 2,
+      "site_windows": [
+        {
+          "start": 6,
+          "end": 8
+        },
+        {
+          "start": 11,
+          "end": 14
+        }
+      ],
+      "bookings": [
+        {
+          "project": "BOOKED-1",
+          "resource": "FAT",
+          "start": 4,
+          "end": 6
+        },
+        {
+          "project": "BOOKED-2",
+          "resource": "INSTALL",
+          "start": 8,
+          "end": 10
+        }
+      ],
+      "costs": {
+        "fat": "150",
+        "installation": "150"
+      },
+      "installments": [
+        {
+          "event": "award",
+          "share": "0.2",
+          "lag": 0
+        },
+        {
+          "event": "fat_finish",
+          "share": "0.3",
+          "lag": 0
+        },
+        {
+          "event": "install_finish",
+          "share": "0.5",
+          "lag": 2
+        }
+      ]
+    },
+    "variants": [
+      {
+        "id": "BASE",
+        "qualified": true,
+        "evidence": {
+          "design_release": true,
+          "site_permission": true
+        },
+        "root": "PANEL",
+        "qty": 1,
+        "edges": [
+          {
+            "parent": "PANEL",
+            "child": "CTRL",
+            "coefficient": 2,
+            "scrap": 0,
+            "scrap_mode": "loss"
+          }
+        ],
+        "materials": {
+          "CTRL": {
+            "initial_free_qty": 2,
+            "protected_qty": 0,
+            "unit_price": "200",
+            "receipts": [
+              {
+                "id": "R",
+                "day": 3,
+                "qty": 1,
+                "known_day": 0
+              }
+            ],
+            "commitments": [
+              {
+                "id": "FIRM",
+                "day": 1,
+                "qty": 1,
+                "known_day": 0
+              }
+            ]
+          }
+        },
+        "expedite_cost": "0",
+        "freight": {
+          "qty": 2,
+          "unit_mass_kg": 20,
+          "distance_km": 100,
+          "factor_id": "SYNTHETIC-EF",
+          "factor_kg_co2e_per_tkm": "0.06"
+        }
+      },
+      {
+        "id": "EXPRESS",
+        "qualified": true,
+        "evidence": {
+          "design_release": true,
+          "site_permission": true
+        },
+        "root": "PANEL",
+        "qty": 1,
+        "edges": [
+          {
+            "parent": "PANEL",
+            "child": "CTRL",
+            "coefficient": 2,
+            "scrap": 0,
+            "scrap_mode": "loss"
+          }
+        ],
+        "materials": {
+          "CTRL": {
+            "initial_free_qty": 2,
+            "protected_qty": 0,
+            "unit_price": "200",
+            "receipts": [
+              {
+                "id": "R",
+                "day": 2,
+                "qty": 1,
+                "known_day": 0
+              }
+            ],
+            "commitments": [
+              {
+                "id": "FIRM",
+                "day": 1,
+                "qty": 1,
+                "known_day": 0
+              }
+            ]
+          }
+        },
+        "expedite_cost": "60",
+        "freight": {
+          "qty": 2,
+          "unit_mass_kg": 20,
+          "distance_km": 100,
+          "factor_id": "SYNTHETIC-EF",
+          "factor_kg_co2e_per_tkm": "0.06"
+        }
+      }
+    ],
+    "base_variant": "BASE"
+  },
+  "W02": {
+    "as_of": 1,
+    "existing_operations": [
+      {
+        "id": "LIVE",
+        "ready_day": 0,
+        "predecessors": [],
+        "modes": [
+          {
+            "id": "M",
+            "duration": 3,
+            "loads": {
+              "CELL": 1
+            }
+          }
+        ]
+      }
+    ],
+    "wip": [
+      {
+        "id": "LIVE",
+        "planned_work": 3,
+        "completed_work": 1,
+        "actual_start": 0,
+        "resource": "CELL",
+        "preemptible": false,
+        "consumed_material": {
+          "C": 1
+        }
+      }
+    ],
+    "candidate_operations": [
+      {
+        "id": "NEW",
+        "ready_day": 1,
+        "predecessors": [],
+        "modes": [
+          {
+            "id": "M",
+            "duration": 2,
+            "loads": {
+              "CELL": 1
+            }
+          }
+        ]
+      }
+    ],
+    "capacities": {
+      "CELL": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "opening": {
+      "C": 1
+    },
+    "receipts": [],
+    "material_demand": {},
+    "gates": {
+      "LIVE": true,
+      "NEW": true
+    },
+    "candidate_bom": {
+      "root": "KIT",
+      "qty": 1,
+      "edges": [
+        {
+          "parent": "KIT",
+          "child": "C",
+          "coefficient": 1,
+          "scrap": 0,
+          "scrap_mode": "loss"
+        }
+      ]
+    },
+    "consume_at": "NEW",
+    "due_day": 4,
+    "price": "80",
+    "incremental_cost": "50",
+    "late_penalty_per_day": "10"
+  },
+  "W03": {
+    "candidates": [
+      {
+        "id": "ORIGINAL",
+        "valid_from": 0,
+        "valid_to": null,
+        "additional_cost": 0,
+        "requires": [],
+        "components": {
+          "BOARD": 1
+        },
+        "operations": [
+          {
+            "id": "TEST",
+            "ready_day": 0,
+            "predecessors": [],
+            "modes": [
+              {
+                "id": "T",
+                "duration": 1,
+                "loads": {
+                  "LAB": 1
+                }
+              }
+            ]
+          }
+        ],
+        "consume_at": "TEST",
+        "capacities": {
+          "LAB": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opening": {
+          "CTRL": 1,
+          "ADAPTER": 1
+        },
+        "receipts": [],
+        "gates": {
+          "TEST": true
+        }
+      },
+      {
+        "id": "REPLACEMENT",
+        "valid_from": 0,
+        "valid_to": null,
+        "additional_cost": 10,
+        "requires": [
+          "combined_approval"
+        ],
+        "components": {
+          "CTRL": 1,
+          "ADAPTER": 1
+        },
+        "operations": [
+          {
+            "id": "TEST",
+            "ready_day": 1,
+            "predecessors": [],
+            "modes": [
+              {
+                "id": "T",
+                "duration": 1,
+                "loads": {
+                  "LAB": 1
+                }
+              }
+            ]
+          }
+        ],
+        "consume_at": "TEST",
+        "capacities": {
+          "LAB": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opening": {
+          "CTRL": 1,
+          "ADAPTER": 1
+        },
+        "receipts": [],
+        "gates": {
+          "TEST": true
+        }
+      }
+    ],
+    "facts": {
+      "combined_approval": true
+    },
+    "as_of": 0
+  },
+  "W04": {
+    "old_bom": {
+      "root": "KIT",
+      "qty": 1,
+      "edges": [
+        {
+          "parent": "KIT",
+          "child": "A",
+          "coefficient": 4,
+          "scrap": 0,
+          "scrap_mode": "loss"
+        }
+      ]
+    },
+    "new_bom": {
+      "root": "KIT",
+      "qty": 1,
+      "edges": [
+        {
+          "parent": "KIT",
+          "child": "B",
+          "coefficient": 3,
+          "scrap": 0,
+          "scrap_mode": "loss"
+        }
+      ]
+    },
+    "available": {
+      "A": 4
+    },
+    "reuse_rules": [
+      {
+        "source": "A",
+        "target": "B",
+        "factor": "0.5",
+        "qualified": true
+      }
+    ],
+    "unit_costs": {
+      "B": "12"
+    },
+    "additional_work_cost": "16",
+    "change_price": "35",
+    "currency": "EUR",
+    "initial_cash": "0",
+    "cost_day": 3,
+    "jobs": [
+      {
+        "id": "LOAD",
+        "duration": 1,
+        "predecessors": []
+      },
+      {
+        "id": "ACCEPT",
+        "duration": 3,
+        "predecessors": [
+          "LOAD"
+        ]
+      }
+    ],
+    "changed_durations": {
+      "ACCEPT": 5
+    },
+    "milestones": [
+      {
+        "id": "FINAL",
+        "requires": [
+          "ACCEPT"
+        ],
+        "amount": "35",
+        "payment_lag": 2
+      }
+    ]
+  },
+  "W05": {
+    "orders": [
+      {
+        "id": "LIFE",
+        "tier": 0,
+        "kits": 1,
+        "bom": {
+          "root": "KIT",
+          "edges": [
+            {
+              "parent": "KIT",
+              "child": "CHIP",
+              "coefficient": 2,
+              "scrap": 0,
+              "scrap_mode": "loss"
+            }
+          ]
+        },
+        "margin": 2,
+        "mandatory": false,
+        "qualified": true
+      },
+      {
+        "id": "MARGIN",
+        "tier": 1,
+        "kits": 1,
+        "bom": {
+          "root": "KIT",
+          "edges": [
+            {
+              "parent": "KIT",
+              "child": "CHIP",
+              "coefficient": 1,
+              "scrap": 0,
+              "scrap_mode": "loss"
+            }
+          ]
+        },
+        "margin": 80,
+        "mandatory": false,
+        "qualified": true
+      },
+      {
+        "id": "BLOCKED",
+        "tier": 0,
+        "kits": 1,
+        "bom": {
+          "root": "KIT",
+          "edges": [
+            {
+              "parent": "KIT",
+              "child": "CHIP",
+              "coefficient": 1,
+              "scrap": 0,
+              "scrap_mode": "loss"
+            }
+          ]
+        },
+        "margin": 1000,
+        "mandatory": false,
+        "qualified": false
+      }
+    ],
+    "supply": {
+      "CHIP": 2
+    },
+    "changes": [
+      {
+        "id": "ONE",
+        "additional_capacity": {
+          "CHIP": 1
+        },
+        "cost": 5
+      }
+    ]
+  },
+  "W06": {
+    "activities": [
+      {
+        "id": "INSTALL",
+        "ready_day": 3,
+        "predecessors": [],
+        "modes": [
+          {
+            "id": "M",
+            "duration": 1,
+            "loads": {
+              "TEAM": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "TEST",
+        "ready_day": 3,
+        "predecessors": [
+          "INSTALL"
+        ],
+        "modes": [
+          {
+            "id": "M",
+            "duration": 1,
+            "loads": {
+              "INSPECT": 1
+            }
+          }
+        ]
+      }
+    ],
+    "capacities": {
+      "TEAM": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "INSPECT": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "opening": {
+      "M": 2,
+      "S": 0
+    },
+    "receipts": [
+      {
+        "id": "RCPT",
+        "day": 2,
+        "material": "S",
+        "qty": 1
+      }
+    ],
+    "material_demand": {
+      "INSTALL": {
+        "M": 2,
+        "S": 1
+      }
+    },
+    "gates": {
+      "INSTALL": true,
+      "TEST": true
+    },
+    "sections": [
+      {
+        "id": "SECTION",
+        "completion_operation": "TEST",
+        "due_day": 6,
+        "payment": "70",
+        "payment_lag": 1
+      }
+    ],
+    "currency": "EUR",
+    "initial_cash": "10",
+    "expenses": [
+      {
+        "id": "LAB",
+        "day": 4,
+        "amount": "50"
+      }
+    ]
+  },
+  "W07": {
+    "root": "A",
+    "edges": [
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "inventory": [
+      {
+        "id": "OWN",
+        "node": "A",
+        "qty": 5,
+        "disposal_right": true
+      },
+      {
+        "id": "OTHER",
+        "node": "B",
+        "qty": 9,
+        "disposal_right": false
+      }
+    ],
+    "transit": [
+      {
+        "id": "SHIP",
+        "from": "A",
+        "to": "B",
+        "qty": 3,
+        "disposal_right": true
+      }
+    ],
+    "external_backorders": {
+      "B": 2
+    },
+    "demand": {
+      "A": 1,
+      "B": 4
+    },
+    "protected": {
+      "A": 2,
+      "B": 0
+    },
+    "lanes": [
+      {
+        "id": "ROAD",
+        "from": "A",
+        "to": "B",
+        "capacity": 4,
+        "unit_cost": 2,
+        "eligible": true,
+        "timely": true
+      }
+    ],
+    "shortage_cost": 10
+  },
+  "W08": {
+    "operations": [
+      {
+        "id": "ASM",
+        "ready_day": 0,
+        "predecessors": [],
+        "modes": [
+          {
+            "id": "M",
+            "duration": 1,
+            "loads": {
+              "CELL": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "INSTALL",
+        "ready_day": 0,
+        "predecessors": [
+          "ASM"
+        ],
+        "modes": [
+          {
+            "id": "M",
+            "duration": 1,
+            "loads": {
+              "TEAM": 1
+            }
+          }
+        ]
+      }
+    ],
+    "capacities": {
+      "CELL": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "TEAM": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "opening": {
+      "C": 0
+    },
+    "receipts": [
+      {
+        "id": "R",
+        "material": "C",
+        "day": 1,
+        "qty": 1
+      }
+    ],
+    "material_demand": {
+      "ASM": {
+        "C": 1
+      }
+    },
+    "gates": {
+      "ASM": true,
+      "INSTALL": true
+    },
+    "disruption": {
+      "receipt_id": "R",
+      "revised_day": 6
+    },
+    "options": [
+      {
+        "id": "AIR",
+        "qualified": true,
+        "cost": "90",
+        "cash_day": 0,
+        "expedite": {
+          "receipt_id": "R",
+          "day": 3
+        }
+      },
+      {
+        "id": "SECOND",
+        "qualified": true,
+        "cost": "150",
+        "cash_day": 0,
+        "extra_receipts": [
+          {
+            "id": "R2",
+            "material": "C",
+            "day": 1,
+            "qty": 1
+          }
+        ]
+      }
+    ],
+    "due_day": 3,
+    "daily_penalty": "40",
+    "initial_cash": 0,
+    "currency": "EUR"
+  },
+  "W09": {
+    "scenarios": [
+      {
+        "id": "HEAVY",
+        "weight": "0.5",
+        "failures": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "LIGHT",
+        "weight": "0.5",
+        "failures": [
+          0,
+          0
+        ]
+      }
+    ],
+    "pools": [
+      {
+        "id": "ONE",
+        "initial_spares": 1,
+        "repair_capacity": [
+          0,
+          0
+        ],
+        "repair_days": 1,
+        "annual_cost": 3
+      },
+      {
+        "id": "TWO",
+        "initial_spares": 2,
+        "repair_capacity": [
+          0,
+          0
+        ],
+        "repair_days": 1,
+        "annual_cost": 10
+      }
+    ],
+    "target_fill": "0.75",
+    "unserved_unit_day_cost": 4
+  },
+  "W10": {
+    "jobs": [
+      {
+        "id": "REPAIR",
+        "location": "SITE",
+        "earliest": 1,
+        "latest": 3,
+        "sla_finish": 4,
+        "duration": 2,
+        "skills": [
+          "controls"
+        ],
+        "spares_required": {
+          "C": 2
+        },
+        "required_evidence": [
+          "access"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "TEAM",
+        "depot": "BASE",
+        "shift_start": 0,
+        "shift_end": 5,
+        "skills": [
+          "controls"
+        ],
+        "spares": {
+          "C": 2
+        }
+      }
+    ],
+    "travel_time": {
+      "BASE": {
+        "BASE": 0,
+        "SITE": 1
+      },
+      "SITE": {
+        "BASE": 1,
+        "SITE": 0
+      }
+    },
+    "distance": {
+      "BASE": {
+        "BASE": 0,
+        "SITE": 7
+      },
+      "SITE": {
+        "BASE": 7,
+        "SITE": 0
+      }
+    },
+    "evidence": {
+      "access": true
+    },
+    "unit_travel_cost": 3
+  },
+  "W11": {
+    "scenarios": [
+      {
+        "id": "S",
+        "weight": 1,
+        "demand": [
+          0,
+          3
+        ],
+        "returns": [
+          0,
+          0
+        ]
+      }
+    ],
+    "opening_stock": 0,
+    "quantities": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "unit_cost": 3,
+    "shortage_cost": 10,
+    "holding_cost": 0,
+    "salvage_value": 0,
+    "programs": [
+      {
+        "id": "UPGRADE",
+        "qualified": true,
+        "day": 1,
+        "retrofit_capacity": 2,
+        "retired_demand": {
+          "S": [
+            0,
+            2
+          ]
+        },
+        "program_cost": 4
+      }
+    ]
+  },
+  "W12": {
+    "alternatives": [
+      {
+        "id": "FAST",
+        "functional_unit": "section",
+        "qualified": true,
+        "ctp": {
+          "operations": [
+            {
+              "id": "COMMISSION",
+              "ready_day": 1,
+              "predecessors": [],
+              "modes": [
+                {
+                  "id": "FIELD",
+                  "duration": 1,
+                  "loads": {
+                    "T": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "capacities": {
+            "T": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "material_demand": {},
+          "opening": {},
+          "receipts": [],
+          "gates": {
+            "COMMISSION": true
+          }
+        },
+        "flows": [
+          {
+            "id": "ACQUIRE",
+            "year": 0,
+            "cost": 30
+          },
+          {
+            "id": "REFUND",
+            "year": 1,
+            "cost": -11
+          }
+        ],
+        "footprint": {
+          "activities": [
+            {
+              "id": "A",
+              "segment": "declared",
+              "activity": 5,
+              "factor": 1,
+              "allocation": 1
+            }
+          ],
+          "required_segments": [
+            "declared"
+          ],
+          "functional_units": 1
+        }
+      },
+      {
+        "id": "ECO",
+        "functional_unit": "section",
+        "qualified": true,
+        "ctp": {
+          "operations": [
+            {
+              "id": "COMMISSION",
+              "ready_day": 2,
+              "predecessors": [],
+              "modes": [
+                {
+                  "id": "FIELD",
+                  "duration": 1,
+                  "loads": {
+                    "T": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "capacities": {
+            "T": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "material_demand": {},
+          "opening": {},
+          "receipts": [],
+          "gates": {
+            "COMMISSION": true
+          }
+        },
+        "flows": [
+          {
+            "id": "ACQUIRE",
+            "year": 0,
+            "cost": 28
+          },
+          {
+            "id": "REFUND",
+            "year": 1,
+            "cost": -11
+          }
+        ],
+        "footprint": {
+          "activities": [
+            {
+              "id": "A",
+              "segment": "declared",
+              "activity": 3,
+              "factor": 1,
+              "allocation": 1
+            }
+          ],
+          "required_segments": [
+            "declared"
+          ],
+          "functional_units": 1
+        }
+      },
+      {
+        "id": "DOMINATED",
+        "functional_unit": "section",
+        "qualified": true,
+        "ctp": {
+          "operations": [
+            {
+              "id": "COMMISSION",
+              "ready_day": 3,
+              "predecessors": [],
+              "modes": [
+                {
+                  "id": "FIELD",
+                  "duration": 1,
+                  "loads": {
+                    "T": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "capacities": {
+            "T": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "material_demand": {},
+          "opening": {},
+          "receipts": [],
+          "gates": {
+            "COMMISSION": true
+          }
+        },
+        "flows": [
+          {
+            "id": "ACQUIRE",
+            "year": 0,
+            "cost": 31
+          },
+          {
+            "id": "REFUND",
+            "year": 1,
+            "cost": -11
+          }
+        ],
+        "footprint": {
+          "activities": [
+            {
+              "id": "A",
+              "segment": "declared",
+              "activity": 6,
+              "factor": 1,
+              "allocation": 1
+            }
+          ],
+          "required_segments": [
+            "declared"
+          ],
+          "functional_units": 1
+        }
+      },
+      {
+        "id": "OTHER",
+        "functional_unit": "spare",
+        "qualified": true,
+        "ctp": {
+          "operations": [
+            {
+              "id": "COMMISSION",
+              "ready_day": 0,
+              "predecessors": [],
+              "modes": [
+                {
+                  "id": "FIELD",
+                  "duration": 1,
+                  "loads": {
+                    "T": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "capacities": {
+            "T": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "material_demand": {},
+          "opening": {},
+          "receipts": [],
+          "gates": {
+            "COMMISSION": true
+          }
+        },
+        "flows": [
+          {
+            "id": "ACQUIRE",
+            "year": 0,
+            "cost": 11
+          },
+          {
+            "id": "REFUND",
+            "year": 1,
+            "cost": -11
+          }
+        ],
+        "footprint": {
+          "activities": [
+            {
+              "id": "A",
+              "segment": "declared",
+              "activity": 1,
+              "factor": 1,
+              "allocation": 1
+            }
+          ],
+          "required_segments": [
+            "declared"
+          ],
+          "functional_units": 1
+        }
+      }
+    ],
+    "functional_unit": "section",
+    "horizon_years": 1,
+    "discount_rate": "0.1",
+    "currency": "EUR"
+  },
+  "W13": {
+    "indexation": {
+      "base_price": "10",
+      "fixed_weight": "0.5",
+      "indices": [
+        {
+          "weight": "0.5",
+          "base": "10",
+          "current": "12"
+        }
+      ],
+      "freight": "1",
+      "duty": "0"
+    },
+    "match": {
+      "received_qty": 8,
+      "previously_invoiced_qty": 5,
+      "invoice_qty": 3,
+      "invoice_unit_price": 12,
+      "price_tolerance": 0,
+      "qty_tolerance": 0
+    },
+    "initial_cash": 10,
+    "currency": "EUR",
+    "invoice_day": 1,
+    "other_payments": [
+      {
+        "id": "CUSTOMER",
+        "day": 2,
+        "amount": 30
+      }
+    ]
+  },
+  "W14": {
+    "series": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "origins": [
+      1,
+      2
+    ],
+    "horizons": [
+      1
+    ],
+    "forecast_horizon": 2,
+    "method": "last",
+    "window": 2,
+    "seasonal_period": 1,
+    "firm_orders": [
+      {
+        "id": "SALE",
+        "period": "P0",
+        "qty": 4
+      }
+    ],
+    "planning_periods": [
+      "P0",
+      "P1"
+    ],
+    "initial_stock": 4,
+    "scheduled_receipts": [
+      0,
+      0
+    ],
+    "lead_time": 1,
+    "minimum_lot": 3,
+    "lot_multiple": 1
+  },
+  "W15": {
+    "networks": [
+      {
+        "id": "FIXED",
+        "sites": [
+          {
+            "id": "FIXED",
+            "capacity": 10,
+            "fixed_cost": 6
+          }
+        ],
+        "lanes": [
+          {
+            "id": "X",
+            "site": "FIXED",
+            "customer": "CUSTOMER",
+            "capacity": 10,
+            "unit_cost": 1,
+            "eligible": true
+          }
+        ],
+        "scenario_demand": {
+          "LOW": {
+            "CUSTOMER": 1
+          },
+          "HIGH": {
+            "CUSTOMER": 3
+          }
+        }
+      },
+      {
+        "id": "FLEX",
+        "sites": [
+          {
+            "id": "FLEX",
+            "capacity": 10,
+            "fixed_cost": 0
+          }
+        ],
+        "lanes": [
+          {
+            "id": "X",
+            "site": "FLEX",
+            "customer": "CUSTOMER",
+            "capacity": 10,
+            "unit_cost": 4,
+            "eligible": true
+          }
+        ],
+        "scenario_demand": {
+          "LOW": {
+            "CUSTOMER": 1
+          },
+          "HIGH": {
+            "CUSTOMER": 3
+          }
+        }
+      }
+    ],
+    "probabilities": {
+      "LOW": "0.5",
+      "HIGH": "0.5"
+    },
+    "alpha": "0.5"
+  },
+  "W16": {
+    "routes": [
+      {
+        "id": "GOOD",
+        "rules": {
+          "profile": "SYNTHETIC_TRADE_1",
+          "sanction_hit": false,
+          "classification_known": true,
+          "license_required": true,
+          "license_valid": true
+        },
+        "qty": 2,
+        "unit_price": 10,
+        "charges": []
+      },
+      {
+        "id": "BAD",
+        "rules": {
+          "profile": "SYNTHETIC_TRADE_1",
+          "sanction_hit": true,
+          "classification_known": true,
+          "license_required": true,
+          "license_valid": true
+        },
+        "qty": 2,
+        "unit_price": 1,
+        "charges": []
+      },
+      {
+        "id": "UNKNOWN",
+        "rules": {
+          "profile": "SYNTHETIC_TRADE_1",
+          "sanction_hit": false,
+          "classification_known": true,
+          "license_required": true,
+          "license_valid": null
+        },
+        "qty": 2,
+        "unit_price": 2,
+        "charges": []
+      }
+    ],
+    "currency": "EUR"
+  },
+  "W17": {
+    "plans": {
+      "A": {
+        "S": 1,
+        "T": 9
+      },
+      "B": {
+        "S": 7,
+        "T": 3
+      }
+    },
+    "probabilities": {
+      "S": "0.5",
+      "T": "0.5"
+    },
+    "likelihoods": {
+      "S": {
+        "L": 1
+      },
+      "T": {
+        "H": 1
+      }
+    },
+    "information_cost": "0.5",
+    "delay_cost": 1,
+    "initial_cash": 0,
+    "currency": "EUR"
+  },
+  "W18": {
+    "events": [
+      {
+        "id": "BUILD",
+        "day": 1,
+        "known_day": 1,
+        "inputs": [
+          "RAW"
+        ],
+        "outputs": [
+          "MODULE"
+        ],
+        "assets": [],
+        "complete": true
+      },
+      {
+        "id": "INSTALL",
+        "day": 2,
+        "known_day": 2,
+        "inputs": [
+          "MODULE"
+        ],
+        "outputs": [],
+        "assets": [
+          "A"
+        ],
+        "complete": true
+      },
+      {
+        "id": "LATE",
+        "day": 2,
+        "known_day": 5,
+        "inputs": [
+          "MODULE"
+        ],
+        "outputs": [],
+        "assets": [
+          "B"
+        ],
+        "complete": true
+      }
+    ],
+    "affected": [
+      "RAW"
+    ],
+    "as_of": 3,
+    "known_at": 3,
+    "items": [
+      {
+        "id": "MODULE",
+        "qty": 2,
+        "owner_ok": true,
+        "condition_known": true
+      }
+    ],
+    "options": [
+      {
+        "id": "REPAIR",
+        "item": "MODULE",
+        "disposition": "repair",
+        "capacity": 2,
+        "qualified": true,
+        "unit_value": 6,
+        "unit_cost": 1,
+        "yield": "0.5"
+      }
+    ],
+    "asset_lots": {
+      "A": "MODULE",
+      "B": "UNRELATED"
+    },
+    "asset_jobs": {
+      "A": {
+        "id": "JA",
+        "location": "SITE",
+        "earliest": 1,
+        "latest": 3,
+        "sla_finish": 4,
+        "duration": 2,
+        "skills": [
+          "controls"
+        ],
+        "spares_required": {
+          "C": 2
+        },
+        "required_evidence": [
+          "access"
+        ]
+      },
+      "B": {
+        "id": "JB",
+        "location": "SITE",
+        "earliest": 1,
+        "latest": 3,
+        "sla_finish": 4,
+        "duration": 2,
+        "skills": [
+          "controls"
+        ],
+        "spares_required": {
+          "C": 2
+        },
+        "required_evidence": [
+          "access"
+        ]
+      }
+    },
+    "teams": [
+      {
+        "id": "TEAM",
+        "depot": "BASE",
+        "shift_start": 0,
+        "shift_end": 5,
+        "skills": [
+          "controls"
+        ],
+        "spares": {
+          "C": 2
+        }
+      }
+    ],
+    "travel_time": {
+      "BASE": {
+        "BASE": 0,
+        "SITE": 1
+      },
+      "SITE": {
+        "BASE": 1,
+        "SITE": 0
+      }
+    },
+    "distance": {
+      "BASE": {
+        "BASE": 0,
+        "SITE": 7
+      },
+      "SITE": {
+        "BASE": 7,
+        "SITE": 0
+      }
+    }
+  }
+}

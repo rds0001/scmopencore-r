@@ -1,0 +1,256 @@
+{
+  "scenario_id": "W07_ORDER_INTAKE",
+  "basis": "Synthetic intake observations added for the FIFO comparison. Dates are explicit working days relative to the reference world. The original book contains no intake dates.",
+  "records": [
+    {
+      "order_id": "ORDER-0013",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0026",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0006",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0010",
+      "arrival_day": 0,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0025",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0009",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0029",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0042",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0017",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0048",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0032",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0021",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0028",
+      "arrival_day": 0,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0014",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0031",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0004",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0002",
+      "arrival_day": 0,
+      "known_day": 0
+    },
+    {
+      "order_id": "ORDER-0044",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0049",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0020",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0018",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0005",
+      "arrival_day": 1,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0046",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0043",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0023",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0038",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0001",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0027",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0030",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0047",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0003",
+      "arrival_day": 1,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0015",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0045",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0019",
+      "arrival_day": 1,
+      "known_day": 1
+    },
+    {
+      "order_id": "ORDER-0035",
+      "arrival_day": 2,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0016",
+      "arrival_day": 2,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0011",
+      "arrival_day": 2,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0012",
+      "arrival_day": 2,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0007",
+      "arrival_day": 2,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0034",
+      "arrival_day": 2,
+      "known_day": 3
+    },
+    {
+      "order_id": "ORDER-0037",
+      "arrival_day": 2,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0024",
+      "arrival_day": 2,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0033",
+      "arrival_day": 2,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0022",
+      "arrival_day": 2,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0041",
+      "arrival_day": 2,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0008",
+      "arrival_day": 2,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0039",
+      "arrival_day": 2,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0040",
+      "arrival_day": 2,
+      "known_day": 2
+    },
+    {
+      "order_id": "ORDER-0036",
+      "arrival_day": 2,
+      "known_day": 3
+    },
+    {
+      "order_id": "ORDER-0050",
+      "arrival_day": 2,
+      "known_day": 2
+    }
+  ]
+}

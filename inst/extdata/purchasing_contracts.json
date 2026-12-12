@@ -1,0 +1,220 @@
+{
+  "procurement.indexed_price": {
+    "base_price": 100,
+    "fixed_weight": "0.5",
+    "indices": [
+      {
+        "id": "steel",
+        "weight": "0.5",
+        "records": [
+          {
+            "id": "initial",
+            "value": "100",
+            "valid_from": "2026-01-01",
+            "valid_to": "2026-02-01",
+            "known_from": "2026-01-01",
+            "known_to": null,
+            "source": "contract bulletin"
+          },
+          {
+            "id": "feb",
+            "value": "120",
+            "valid_from": "2026-02-01",
+            "valid_to": null,
+            "known_from": "2026-01-01",
+            "known_to": "2026-04-01",
+            "source": "contract bulletin"
+          },
+          {
+            "id": "revised",
+            "value": "150",
+            "valid_from": "2026-02-01",
+            "valid_to": null,
+            "known_from": "2026-04-01",
+            "known_to": null,
+            "source": "contract bulletin"
+          }
+        ]
+      }
+    ],
+    "freight": {
+      "amount": 3,
+      "included_in_base": true
+    },
+    "duty": 2,
+    "contract": {
+      "as_of": "2026-03-01",
+      "known_at": "2026-03-01",
+      "base_currency": "EUR",
+      "currency": "USD",
+      "fx": {
+        "from_currency": "EUR",
+        "to_currency": "USD",
+        "records": [
+          {
+            "id": "eur-usd",
+            "value": "1.25",
+            "valid_from": "2026-01-01",
+            "valid_to": null,
+            "known_from": "2026-01-01",
+            "known_to": null,
+            "source": "contract bulletin"
+          }
+        ]
+      },
+      "base_date": "2026-01-15",
+      "lag_days": 5,
+      "cap": 110
+    }
+  },
+  "procurement.match_documents": {
+    "contract_unit_price": 8,
+    "invoice_unit_price": 10,
+    "invoice_qty": 4,
+    "previously_invoiced_qty": 0,
+    "received_qty": 0,
+    "price_tolerance": 0,
+    "qty_tolerance": 0,
+    "basis": {
+      "as_of": "2026-02-01",
+      "known_at": "2026-02-01",
+      "contract": {
+        "line_id": "L",
+        "currency": "EUR",
+        "incoterm": "DAP",
+        "named_place": "PL"
+      },
+      "invoice": {
+        "line_id": "L",
+        "currency": "USD",
+        "incoterm": "DAP",
+        "named_place": "PL"
+      },
+      "fx": {
+        "from_currency": "USD",
+        "to_currency": "EUR",
+        "records": [
+          {
+            "id": "usd-eur",
+            "value": "0.8",
+            "valid_from": "2026-01-01",
+            "valid_to": null,
+            "known_from": "2026-01-01",
+            "known_to": null,
+            "source": "contract bulletin"
+          }
+        ]
+      },
+      "events": [
+        {
+          "id": "a",
+          "line_id": "L",
+          "kind": "receipt",
+          "qty": 10,
+          "date": "2026-01-01",
+          "known_at": "2026-01-01"
+        },
+        {
+          "id": "b",
+          "line_id": "L",
+          "kind": "return",
+          "qty": 2,
+          "date": "2026-01-01",
+          "known_at": "2026-01-01"
+        },
+        {
+          "id": "c",
+          "line_id": "L",
+          "kind": "invoice",
+          "qty": 6,
+          "date": "2026-01-01",
+          "known_at": "2026-01-01"
+        },
+        {
+          "id": "d",
+          "line_id": "L",
+          "kind": "quantity_credit",
+          "qty": 2,
+          "date": "2026-01-01",
+          "known_at": "2026-01-01"
+        },
+        {
+          "id": "e",
+          "line_id": "L",
+          "kind": "price_credit",
+          "qty": 1,
+          "date": "2026-01-01",
+          "known_at": "2026-01-01"
+        },
+        {
+          "id": "f",
+          "line_id": "L",
+          "kind": "receipt",
+          "qty": 99,
+          "date": "2026-01-01",
+          "known_at": "2026-04-01"
+        }
+      ]
+    }
+  },
+  "procurement.should_cost": {
+    "materials": [
+      {
+        "id": "plate",
+        "good_qty": 3,
+        "yield": "0.75",
+        "unit_cost": 2
+      }
+    ],
+    "processes": [
+      {
+        "id": "cut",
+        "time": 2,
+        "rate": 5
+      }
+    ],
+    "lot_size": 2,
+    "setup_cost": 8,
+    "overhead_rate": "0.25",
+    "profit_rate": "0.2",
+    "scenarios": [
+      {
+        "id": "commodity",
+        "materials": [
+          {
+            "id": "plate",
+            "good_qty": 3,
+            "yield": "0.75",
+            "unit_cost": 4
+          }
+        ]
+      },
+      {
+        "id": "volume",
+        "lot_size": 4,
+        "process_time_factors": {
+          "cut": "0.5"
+        }
+      }
+    ]
+  },
+  "procurement.negotiate": {
+    "round_number": 0,
+    "offer": 10,
+    "eligible_terms": true,
+    "target": 10,
+    "walk_away": 20,
+    "approval_limit": 16,
+    "concession_curve": [
+      0,
+      "0.5",
+      1
+    ],
+    "deadline": 5,
+    "known_at": 5,
+    "authorization": {
+      "quantity": 2,
+      "aggregate_limit": 16
+    }
+  }
+}
