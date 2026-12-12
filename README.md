@@ -1,5 +1,7 @@
 # scmopencore · Supply chain planning in R
 
+[![R CI](https://github.com/rds0001/scmopencore-r/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rds0001/scmopencore-r/actions/workflows/ci.yml)
+
 Can you promise a delivery date, and what will it cost to keep it? **scmopencore** connects demand forecasts, materials, capacity and customer commitments. Compare feasible plans by delivery date, contribution margin, peak funding and carbon emissions.
 
 Run offline in R on your own data or bundled industrial examples. The Python and R packages run independently and accept the same JSON example records.

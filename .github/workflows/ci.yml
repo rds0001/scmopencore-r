@@ -1,0 +1,53 @@
+name: R CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        r: ["release", "oldrel-1"]
+    name: R ${{ matrix.r }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          r-version: ${{ matrix.r }}
+          use-public-rspm: true
+      - name: Install dependencies
+        run: Rscript --vanilla -e 'install.packages(c("digest", "jsonlite", "lpSolve"))'
+      - name: Build and check source package including examples and tests
+        run: |
+          R CMD build --no-manual .
+          R CMD check --no-manual scmopencore_*.tar.gz
+          grep -q '^\* checking tests .* OK' scmopencore.Rcheck/00check.log
+          if grep -Eq '^Status: .*([0-9]+ ERROR|[0-9]+ WARNING)' scmopencore.Rcheck/00check.log; then
+            exit 1
+          fi
+      - name: Show test failures
+        if: failure()
+        run: |
+          for log in scmopencore.Rcheck/tests/*.Rout.fail; do
+            if [[ -f "$log" ]]; then tail -100 "$log"; fi
+          done
